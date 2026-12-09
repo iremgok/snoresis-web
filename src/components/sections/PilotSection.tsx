@@ -7,7 +7,7 @@ import {
   Mail,
   MoonStar,
   PackageOpen,
-  Scale,
+  ShieldCheck,
   Send,
   UserCheck,
   type LucideIcon,
@@ -273,7 +273,7 @@ export const PilotSection = () => (
         <h2 id="pilot-title" className="section-title text-ink">
           Gönüllü olarak katılın
         </h2>
-        <p className="mt-4 max-w-lg leading-relaxed text-slate-600">
+        <p className="text-body mt-4 max-w-lg leading-relaxed text-slate-600">
           Snoresis’i satmıyoruz; önce doğru çalıştığını göstermek istiyoruz. Kapalı pilot çalışmada cihazın ölçümlerini
           gönüllülerle, referans bir oksimetreyle karşılaştırıyoruz. Katılım ücretsizdir ve dilediğiniz an
           ayrılabilirsiniz.
@@ -311,19 +311,19 @@ export const PilotSection = () => (
                     <span className="block font-display text-sm font-semibold text-ink">
                       {i + 1}. {title}
                     </span>
-                    <span className="mt-0.5 block text-sm leading-relaxed text-slate-500">{text}</span>
+                    <span className="text-body mt-0.5 block text-sm leading-relaxed text-slate-500">{text}</span>
                   </span>
                 </li>
               ))}
             </ol>
           </div>
 
-          <div className="rounded-[1.75rem] border border-amber-200 bg-amber-50/60 p-6 sm:p-7">
+          <div className="rounded-[1.75rem] border border-emerald-200 bg-emerald-50/60 p-6 sm:p-7">
             <h3 className="flex items-center gap-2 text-base font-bold text-ink">
-              <Scale size={18} className="text-amber-600" /> Etik kurul ve onam
+              <ShieldCheck size={18} className="text-emerald-600" /> Etik kurul onaylı
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">{PROJECT.ethicsStatus}</p>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+            <p className="text-body mt-2 text-sm leading-relaxed text-slate-600">{PROJECT.ethicsStatus}</p>
+            <p className="text-body mt-2 text-sm leading-relaxed text-slate-600">
               Gönüllü onam formu; çalışmanın amacını, ne kadar süreceğini, hangi verilerin nasıl ve ne kadar süre
               saklanacağını ve haklarınızı açıklar. İmzalamadan önce size verilir; sorularınızı sorabilir, dilediğiniz an
               gerekçe göstermeden çalışmadan ayrılabilirsiniz.

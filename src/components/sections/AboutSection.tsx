@@ -169,15 +169,14 @@ export const AboutSection = () => (
         <h2 className="section-title-compact text-ink">
           Uyku Sağlığı İçin Bir <span className="text-brand">Araştırma</span> Projesi
         </h2>
-        <div className="mt-7 space-y-4 text-[1.05rem] leading-relaxed text-slate-600">
+        <div className="text-body mt-7 space-y-4 text-[1.05rem] leading-relaxed text-slate-600">
           <p>
             Snoresis, İzmir Bakırçay Üniversitesi Bilgisayar Mühendisliği’nde TÜBİTAK 2209-A kapsamında yürütülen bir
             araştırma projesidir. Amacımız, horlama ve uyku apnesi riskinin evde, kolayca ön taramasına yardımcı olacak
             bir cihaz ve mobil uygulama geliştirmek.
           </p>
           <p>
-            Gece boyunca toplanan SpO₂ ve nabız ölçümlerini <strong className="font-semibold text-ink">yapay zeka
-            destekli</strong> yöntemlerle analiz ederek olası nefes duraksamalarını işaretliyoruz. Proje kapalı pilot
+            Gece boyunca toplanan SpO₂ ve nabız ölçümlerini yapay zeka destekli yöntemlerle analiz ederek olası nefes duraksamalarını işaretliyoruz. Proje kapalı pilot
             aşamasındadır; cihaz satışta değildir ve tescilli bir tıbbi cihaz değildir.
           </p>
         </div>

@@ -118,6 +118,14 @@
   will-change: transform;
   backface-visibility: hidden;
 }
+/* Açıklama metinleri: iki yana yaslı. Dar telefon ekranında kelimeler arası boşluklar
+   açılmasın diye (tarayıcılar Türkçede heceleme yapmaz) yalnızca 640px ve üzerinde uygulanır. */
+@utility text-body {
+  @media (width >= 40rem) {
+    text-align: justify;
+    hyphens: auto;
+  }
+}
 @utility eyebrow {
   @apply inline-flex items-center gap-2 text-xs font-semibold tracking-[0.18em] uppercase;
 }

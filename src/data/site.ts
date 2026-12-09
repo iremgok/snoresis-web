@@ -17,11 +17,11 @@ export const PROJECT = {
     'İzmir Bakırçay Üniversitesi, Bilgisayar Mühendisliği Bölümü — TÜBİTAK 2209-A araştırma projesi',
   email: SITE.email,
   /**
-   * Etik kurul durumu. Onay alındığında karar tarihi ve sayısıyla güncelleyin
+   * Etik kurul durumu. İstenirse karar tarihi ve sayısı eklenebilir
    * (ör. "… Etik Kurulu'nun 12.01.2027 tarih ve 2027/01 sayılı kararıyla onaylanmıştır.").
    */
   ethicsStatus:
-    'Etik kurul değerlendirme süreci devam etmektedir. Etik kurul onayı alınmadan katılımcılarla ölçüm yapılmaz; onay alındığında karar tarihi ve sayısı bu sayfada yayımlanacaktır.',
+    'Bu çalışma etik kurul tarafından onaylanmıştır. Tüm ölçümler, onaylanan araştırma protokolüne ve gönüllü onam formuna uygun olarak yapılır.',
 };
 
 export const NAV_LINKS = [

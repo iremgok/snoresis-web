@@ -70,7 +70,7 @@ const PrivacyPage = () => {
         </ol>
       </nav>
 
-      <article className="space-y-9 text-[0.92rem] leading-relaxed text-slate-600 sm:text-[0.95rem]">
+      <article className="text-body space-y-9 text-[0.92rem] leading-relaxed text-slate-600 sm:text-[0.95rem]">
         {PRIVACY_SECTIONS.map((s) => (
           <section key={s.id} id={s.id} className="scroll-mt-20 space-y-3">
             <h2 className="text-lg font-semibold tracking-normal text-ink sm:text-xl">{s.heading}</h2>

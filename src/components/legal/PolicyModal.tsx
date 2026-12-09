@@ -9,7 +9,7 @@ export const PolicyModal = ({ policy, onClose }: { policy: PolicyKey; onClose: (
 
   return (
     <Modal title={title} onClose={onClose} subtitle={`Son güncelleme: ${dateFmt.format(new Date(updated))}`}>
-      <article className="scroll-panel space-y-5 border-t border-line px-6 pt-5 pb-8 text-sm leading-relaxed text-slate-600">
+      <article className="text-body scroll-panel space-y-5 border-t border-line px-6 pt-5 pb-8 text-sm leading-relaxed text-slate-600">
         {blocks.map((b, i) => (
           <section key={b.heading ?? i} className="space-y-2">
             {b.heading && <h3 className="text-[0.95rem] font-semibold tracking-normal text-ink">{b.heading}</h3>}

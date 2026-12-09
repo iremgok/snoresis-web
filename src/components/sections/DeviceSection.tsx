@@ -78,7 +78,7 @@ export const DeviceSection = () => {
             Cihaz
           </p>
           <h2 className="section-title-compact text-ink">Tek cihaz, iki parça</h2>
-          <p className="mt-4 text-slate-600">
+          <p className="text-body mt-4 text-slate-600">
             Parmak modülü ölçer, bilek ünitesi işler ve telefonunuza iletir. Hepsi tek bir cihaz: ayrı aksesuar, şarj
             istasyonu veya kılıf yok.
           </p>
@@ -107,7 +107,7 @@ export const DeviceSection = () => {
               </p>
             </div>
 
-            <p className="text-[0.95rem] leading-relaxed text-slate-600">{DEVICE.description}</p>
+            <p className="text-body text-[0.95rem] leading-relaxed text-slate-600">{DEVICE.description}</p>
 
             <ul className="grid gap-3 sm:grid-cols-2">
               {DEVICE.parts.map((p) => (

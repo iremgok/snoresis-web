@@ -123,7 +123,7 @@ export const HeroSection = () => (
             Artık Sizde
           </span>
         </h1>
-        <p className="mt-5 max-w-lg text-base leading-relaxed text-slate-300 sm:mt-6 sm:text-lg">
+        <p className="text-body mt-5 max-w-lg text-base leading-relaxed text-slate-300 sm:mt-6 sm:text-lg">
           Snoresis, gece boyunca SpO₂ ve nabzı izleyerek olası nefes duraksamalarını işaretleyen, yapay zeka destekli
           bir uyku takip prototipidir. Şu an kapalı pilot çalışmada gönüllülerle test ediliyor.
         </p>
@@ -134,7 +134,7 @@ export const HeroSection = () => (
           </button>
           <button
             type="button"
-            onClick={() => scrollToSection('ozellikler')}
+            onClick={() => scrollToSection('hakkimizda')}
             className="btn border border-white/25 px-5 py-3 text-white sm:px-7 sm:py-3.5 hover:border-white/60 hover:bg-white/5"
           >
             Daha Fazla Bilgi

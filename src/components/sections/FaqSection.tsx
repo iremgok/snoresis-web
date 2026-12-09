@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Mail, Plus } from 'lucide-react';
+import { Mail, MessagesSquare, Plus } from 'lucide-react';
 import { FAQ } from '../../data/faq';
 import { SITE } from '../../data/site';
 import { scrollToSection } from '../../lib/format';
@@ -18,7 +18,7 @@ export const FaqSection = () => {
           <h2 id="sss-title" className="section-title text-ink">
             Sıkça Sorulan Sorular
           </h2>
-          <p className="mt-5 max-w-sm leading-relaxed text-slate-600">
+          <p className="text-body mt-5 max-w-sm leading-relaxed text-slate-600">
             Cihaz, pilot çalışma ve verileriniz hakkında en çok merak edilenleri derledik. Aradığınızı bulamazsanız bir
             mesaj uzağınızdayız.
           </p>
@@ -31,7 +31,7 @@ export const FaqSection = () => {
               }}
               className="btn-primary"
             >
-              Soru Sorun
+              <MessagesSquare size={16} /> Sorunuz mu var?
             </a>
             <a href={`mailto:${SITE.email}`} className="btn-ghost">
               <Mail size={16} /> {SITE.email}
@@ -82,7 +82,7 @@ export const FaqSection = () => {
                   }`}
                 >
                   <div className="overflow-hidden" inert={!isOpen}>
-                    <div className="space-y-3 pr-2 pb-6 pl-10 sm:pr-12 text-[0.95rem] leading-relaxed text-slate-600 sm:pl-11">
+                    <div className="text-body space-y-3 pr-2 pb-6 pl-10 sm:pr-12 text-[0.95rem] leading-relaxed text-slate-600 sm:pl-11">
                       {item.answer.map((p) => (
                         <p key={p}>{p}</p>
                       ))}

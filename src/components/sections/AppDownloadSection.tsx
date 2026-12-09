@@ -23,7 +23,7 @@ export const AppDownloadSection = () => (
           <h2 id="app-title" className="section-title">
             Snoresis Mobil Uygulaması
           </h2>
-          <p className="mt-3 max-w-md text-base leading-relaxed text-slate-300 sm:mt-5 sm:text-lg">
+          <p className="text-body mt-3 max-w-md text-base leading-relaxed text-slate-300 sm:mt-5 sm:text-lg">
             Gece özetiniz, apne risk skorunuz ve sabah raporunuz tek ekranda. Uygulama şu an kapalı pilotta
             katılımcılarla test ediliyor; henüz Google Play’de yayında değil.
           </p>

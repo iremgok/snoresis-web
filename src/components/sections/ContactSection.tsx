@@ -200,7 +200,7 @@ export const ContactSection = () => (
           Bize Ulaşın
         </span>
         <h2 className="section-title text-ink">Bizimle İletişime Geçin</h2>
-        <p className="mt-5 max-w-lg leading-relaxed text-slate-600">
+        <p className="text-body mt-5 max-w-lg leading-relaxed text-slate-600">
           Proje, pilot çalışma ya da uygulama hakkında sorularınız mı var? Formu doldurun ya da doğrudan e-posta
           gönderin; size en kısa sürede dönüş yapalım.
         </p>
