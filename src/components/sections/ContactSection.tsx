@@ -5,7 +5,8 @@ import { useToast } from '../../context/toast';
 import { PROJECT, SITE } from '../../data/site';
 import { submitForm } from '../../lib/contact';
 import { Field, TextAreaField } from '../ui/FormField';
-import { RobotCheck, type RobotCheckState } from '../ui/RobotCheck';
+import { TURNSTILE_SITE_KEY } from '../../lib/turnstile';
+import { Turnstile } from '../ui/Turnstile';
 import { SnoresisLoading } from '../ui/SnoresisLoading';
 
 const CHANNELS: { icon: LucideIcon; label: string; value: ReactNode; href?: string; external?: boolean; accent: string }[] = [
@@ -43,12 +44,12 @@ const LABELS: Record<keyof Errors, string> = {
   captcha: 'Robot doğrulaması',
 };
 
-const validate = (f: Form, captcha: RobotCheckState): Errors => {
+const validate = (f: Form, token: string | null): Errors => {
   const e: Errors = {};
   if (f.name.trim().length < 3) e.name = 'Lütfen adınızı ve soyadınızı girin';
   if (!/^\S+@\S+\.\S+$/.test(f.email.trim())) e.email = 'Geçerli bir e-posta adresi girin';
   if (f.message.trim().length < 10) e.message = 'Mesajınız en az 10 karakter olmalı';
-  if (captcha !== 'verified') e.captcha = 'Lütfen robot olmadığınızı doğrulayın';
+  if (TURNSTILE_SITE_KEY && !token) e.captcha = 'Lütfen robot olmadığınızı doğrulayın';
   return e;
 };
 
@@ -61,7 +62,9 @@ const ContactForm = () => {
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'mail-app'>('idle');
   const [sentTo, setSentTo] = useState('');
-  const [captcha, setCaptcha] = useState<RobotCheckState>('idle');
+  const [token, setToken] = useState<string | null>(null);
+  // Her gönderimden sonra yeni doğrulama için Turnstile yeniden oluşturulur
+  const [captchaKey, setCaptchaKey] = useState(0);
   // Bal küpü: insanlar görmez, botlar doldurur
   const [trap, setTrap] = useState('');
 
@@ -77,10 +80,11 @@ const ContactForm = () => {
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const found = validate(form, captcha);
+    const found = validate(form, token);
     setErrors(found);
     const keys = Object.keys(found) as (keyof Errors)[];
     if (keys.length) {
+      e.currentTarget.querySelector<HTMLElement>(`[name="${keys[0]}"], [data-${keys[0]}]`)?.scrollIntoView({ block: 'center' });
       e.currentTarget.querySelector<HTMLElement>(`[name="${keys[0]}"]`)?.focus();
       const onlyCaptcha = keys.length === 1 && keys[0] === 'captcha';
       notify({
@@ -94,22 +98,24 @@ const ContactForm = () => {
     }
     setStatus('sending');
     const email = form.email.trim();
-    if (trap) {
-      // Bot olduğu belli: başarılı görünür ama hiçbir şey gönderilmez
-      window.setTimeout(() => {
-        setSentTo(email);
-        setStatus('sent');
-      }, 900);
-      return;
-    }
     try {
-      const result = await submitForm({ kind: 'contact', name: form.name.trim(), email, message: form.message.trim() });
+      // Bal küpü doluysa sunucu başarılı görünür ama hiçbir şey göndermez
+      const result = await submitForm({
+        kind: 'contact',
+        name: form.name.trim(),
+        email,
+        message: form.message.trim(),
+        token,
+        website: trap,
+      });
       setSentTo(email);
       setForm(EMPTY);
-      setCaptcha('idle');
       setStatus(result);
     } catch (err) {
       setStatus('idle');
+      // Token tek kullanımlıktır: hata sonrası yeniden doğrulama istenir
+      setToken(null);
+      setCaptchaKey((k) => k + 1);
       notifyError(err, SEND_FAILED, 'Mesajınız gönderilemedi. Lütfen internet bağlantınızı ve alanları kontrol ediniz.');
     }
   };
@@ -134,7 +140,15 @@ const ContactForm = () => {
             </>
           )}
         </p>
-        <button type="button" onClick={() => setStatus('idle')} className="btn-ghost mt-6">
+        <button
+          type="button"
+          onClick={() => {
+            setToken(null);
+            setCaptchaKey((k) => k + 1);
+            setStatus('idle');
+          }}
+          className="btn-ghost mt-6"
+        >
           Yeni mesaj gönder
         </button>
       </div>
@@ -159,12 +173,12 @@ const ContactForm = () => {
         onChange={(e) => setTrap(e.target.value)}
         className="absolute -left-[9999px] h-px w-px opacity-0"
       />
-      <RobotCheck
-        state={captcha}
+      <Turnstile
+        key={captchaKey}
         error={errors.captcha}
-        onChange={(next) => {
-          setCaptcha(next);
-          if (errors.captcha) setErrors((er) => ({ ...er, captcha: undefined }));
+        onToken={(t) => {
+          setToken(t);
+          if (t && errors.captcha) setErrors((er) => ({ ...er, captcha: undefined }));
         }}
       />
       <div className="flex flex-col-reverse items-stretch gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">

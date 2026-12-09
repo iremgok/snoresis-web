@@ -45,7 +45,8 @@ export const POLICIES: Record<PolicyKey, Policy> = {
       {
         heading: '4. Aktarım',
         paragraphs: [
-          'Formlar e-posta yoluyla iletilir. Proje e-posta hesabı Google (Gmail) tarafından sağlandığı için mesajınız Google’ın yurt dışında bulunabilecek sunucularında saklanır. Bu aktarım, KVKK m.9/6 uyarınca sizin talebiniz üzerine (sorunuza yanıt verilmesi, başvurunuzun değerlendirilmesi) arızi olarak ve yalnızca bu amaçla gerçekleşir. Formu kullanmak isteğe bağlıdır.',
+          'Formlar sitenin sunucusu üzerinden e-posta olarak proje adresine gönderilir. Proje e-posta hesabı Google (Gmail) tarafından sağlandığı için mesajınız Google’ın yurt dışında bulunabilecek sunucularında saklanır. Bu aktarım, KVKK m.9/6 uyarınca sizin talebiniz üzerine (sorunuza yanıt verilmesi, başvurunuzun değerlendirilmesi) arızi olarak ve yalnızca bu amaçla gerçekleşir. Formu kullanmak isteğe bağlıdır.',
+          'Formların otomatik yazılımlarca (bot) kötüye kullanılmasını önlemek için Cloudflare Turnstile doğrulaması kullanılır. Form ekrana geldiğinde tarayıcınız Cloudflare’e bağlanır; IP adresiniz ve tarayıcı özellikleri yalnızca insan olduğunuzu doğrulamak için işlenir, reklam veya izleme amacıyla kullanılmaz.',
           'Web sitesi Vercel altyapısında barındırılır; sayfanın size iletilebilmesi için IP adresiniz ve tarayıcı bilginiz, güvenlik ve hata giderme amacıyla sınırlı süre tutulan sunucu kayıtlarında işlenebilir.',
           'Veriler bunların dışında hiçbir üçüncü kişiyle paylaşılmaz.',
         ],
@@ -131,6 +132,12 @@ export const POLICIES: Record<PolicyKey, Policy> = {
         heading: 'Yazı Tipleri',
         paragraphs: [
           'Sayfadaki yazı tipleri sitenin kendi sunucusundan yüklenir; Google Fonts gibi üçüncü taraf hizmetlere bağlantı kurulmaz ve IP adresiniz bu amaçla başkasına iletilmez.',
+        ],
+      },
+      {
+        heading: 'Robot Doğrulaması',
+        paragraphs: [
+          'İletişim ve başvuru formlarındaki “robot değilim” doğrulaması Cloudflare Turnstile ile yapılır ve yalnızca form ekrana geldiğinde yüklenir. Turnstile reklam veya izleme çerezi kullanmaz; doğrulama için gereken bilgiler yalnızca bu amaçla işlenir.',
         ],
       },
       {

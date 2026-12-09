@@ -21,7 +21,7 @@ export const CookieBanner = ({ onAcknowledge, onOpenPolicy }: Props) => (
           <p className="font-display text-sm font-semibold text-ink sm:text-base">Yalnızca zorunlu depolama</p>
           <p className="mt-0.5 text-xs leading-snug text-slate-600 sm:mt-1 sm:text-[0.82rem] sm:leading-relaxed">
             Bu site analitik, reklam veya pazarlama çerezi kullanmaz. Tarayıcınızda yalnızca bu bildirimi gördüğünüz
-            bilgisi saklanır. Ayrıntılar için{' '}
+            bilgisi saklanır; formlardaki robot doğrulaması (Cloudflare Turnstile) izleme yapmaz. Ayrıntılar için{' '}
             <button type="button" onClick={onOpenPolicy} className="cursor-pointer font-semibold text-brand underline-offset-2 hover:underline">
               Çerez Politikası
             </button>

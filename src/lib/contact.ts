@@ -1,9 +1,10 @@
 import { SITE } from '../data/site';
-import { postJson } from './errors';
+import { ApiError, FriendlyError, postJson } from './errors';
 
-// Form servisi adresi (ör. Formspree / kendi API'niz). Tanımlı değilse mesaj, ziyaretçinin
-// e-posta uygulamasında hazır bir e-posta olarak açılır; böylece hiçbir başvuru kaybolmaz.
-const ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined;
+// Formlar /api/contact üzerinden doğrudan e-postayla gönderilir (Gmail SMTP + Turnstile doğrulaması).
+// Sunucu yapılandırılmamışsa (503) ya da uç yoksa (404, ör. `npm run dev`) mesaj kaybolmasın diye
+// ziyaretçinin e-posta uygulaması hazır bir mesajla açılır.
+const ENDPOINT = '/api/contact';
 
 export type SubmissionKind = 'contact' | 'notify' | 'pilot';
 
@@ -12,8 +13,12 @@ export interface Submission {
   email: string;
   name?: string;
   message?: string;
-  /** Ek alanlar (ör. yaş onayı); e-posta gövdesine satır satır yazılır. */
+  /** Ek alanlar (ör. yaş onayı) */
   details?: Record<string, string>;
+  /** Cloudflare Turnstile token'ı */
+  token?: string | null;
+  /** Bal küpü alanı */
+  website?: string;
 }
 
 const SUBJECTS: Record<SubmissionKind, string> = {
@@ -33,14 +38,24 @@ const mailtoFor = ({ kind, email, name, message, details }: Submission) => {
 };
 
 /**
- * Formu gönderir. `'sent'`: servis üzerinden iletildi. `'mail-app'`: servis tanımlı olmadığı için
+ * Formu gönderir. `'sent'`: sunucu e-postayı iletti. `'mail-app'`: sunucu kullanılamadığı için
  * e-posta uygulaması hazır bir mesajla açıldı; ziyaretçinin "Gönder"e basması gerekir.
  */
 export const submitForm = async (data: Submission): Promise<'sent' | 'mail-app'> => {
-  if (ENDPOINT) {
-    await postJson(ENDPOINT, { ...data, subject: SUBJECTS[data.kind] });
+  try {
+    await postJson(ENDPOINT, data);
     return 'sent';
+  } catch (err) {
+    if (err instanceof ApiError && (err.status === 404 || err.status === 503)) {
+      window.location.href = mailtoFor(data);
+      return 'mail-app';
+    }
+    if (err instanceof ApiError && err.status === 403) {
+      throw new FriendlyError('Robot doğrulaması geçersiz ya da süresi dolmuş. Lütfen kutuyu yeniden doğrulayın.', 'Doğrulama gerekli');
+    }
+    if (err instanceof ApiError && err.status === 400) {
+      throw new FriendlyError('Bazı alanlar geçersiz. Lütfen e-posta adresinizi ve diğer alanları kontrol edin.', 'Form gönderilemedi');
+    }
+    throw err;
   }
-  window.location.href = mailtoFor(data);
-  return 'mail-app';
 };

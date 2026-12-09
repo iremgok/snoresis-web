@@ -18,6 +18,8 @@ import { PROJECT } from '../../data/site';
 import { submitForm, type SubmissionKind } from '../../lib/contact';
 import { Field, TextAreaField } from '../ui/FormField';
 import { SnoresisLoading } from '../ui/SnoresisLoading';
+import { TURNSTILE_SITE_KEY } from '../../lib/turnstile';
+import { Turnstile } from '../ui/Turnstile';
 
 const ELIGIBILITY = [
   '18 yaşını doldurmuş olmak',
@@ -45,7 +47,7 @@ const STEPS: { icon: LucideIcon; title: string; text: string }[] = [
   },
 ];
 
-type Errors = Partial<Record<'name' | 'email' | 'adult' | 'consent', string>>;
+type Errors = Partial<Record<'name' | 'email' | 'adult' | 'consent' | 'captcha', string>>;
 
 const isEmail = (v: string) => /^\S+@\S+\.\S+$/.test(v.trim());
 
@@ -63,6 +65,13 @@ const SignupForm = () => {
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'mail-app'>('idle');
   // Bal küpü: insanlar görmez, botlar doldurur
   const [trap, setTrap] = useState('');
+  const [token, setToken] = useState<string | null>(null);
+  // Her gönderimden sonra yeni doğrulama için Turnstile yeniden oluşturulur
+  const [captchaKey, setCaptchaKey] = useState(0);
+  const renewCaptcha = () => {
+    setToken(null);
+    setCaptchaKey((k) => k + 1);
+  };
 
   const pilot = mode === 'pilot';
 
@@ -73,13 +82,10 @@ const SignupForm = () => {
     if (!isEmail(email)) found.email = 'Geçerli bir e-posta adresi girin';
     if (pilot && !adult) found.adult = 'Pilot çalışmaya yalnızca 18 yaşını doldurmuş gönüllüler katılabilir';
     if (!consent) found.consent = 'Devam etmek için aydınlatma metnini onaylayın';
+    if (TURNSTILE_SITE_KEY && !token) found.captcha = 'Lütfen robot olmadığınızı doğrulayın';
     setErrors(found);
     if (Object.keys(found).length) {
       notify({ tone: 'error', title: 'Form gönderilemedi', message: 'Lütfen işaretli alanları kontrol ediniz.' });
-      return;
-    }
-    if (trap) {
-      setStatus('sent');
       return;
     }
     setStatus('sending');
@@ -92,17 +98,27 @@ const SignupForm = () => {
               email: email.trim(),
               message: note.trim() || undefined,
               details: { '18 yaşını doldurdum': 'Evet', 'Android telefonum var': android ? 'Evet' : 'Hayır' },
+              token,
+              website: trap,
             }
-          : { kind: 'notify', email: email.trim(), message: 'Snoresis ile ilgili gelişmelerden haberdar olmak istiyorum.' },
+          : {
+              kind: 'notify',
+              email: email.trim(),
+              message: 'Snoresis ile ilgili gelişmelerden haberdar olmak istiyorum.',
+              token,
+              website: trap,
+            },
       );
       setStatus(result);
     } catch (err) {
       setStatus('idle');
+      renewCaptcha();
       notifyError(err, 'Form gönderilemedi', 'Bağlantınızı kontrol edip tekrar deneyiniz.');
     }
   };
 
   const reset = () => {
+    renewCaptcha();
     setStatus('idle');
     setName('');
     setNote('');
@@ -150,7 +166,7 @@ const SignupForm = () => {
       aria-selected={mode === value}
       onClick={() => {
         setMode(value);
-        setErrors({});
+        setErrors((er) => (er.captcha ? { captcha: er.captcha } : {}));
       }}
       className={`flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold transition sm:text-sm ${
         mode === value ? 'bg-white text-ink shadow-soft' : 'text-slate-500 hover:text-ink'
@@ -247,6 +263,14 @@ const SignupForm = () => {
         </>,
         errors.consent,
       )}
+      <Turnstile
+        key={captchaKey}
+        error={errors.captcha}
+        onToken={(t) => {
+          setToken(t);
+          if (t && errors.captcha) setErrors((er) => ({ ...er, captcha: undefined }));
+        }}
+      />
       <button type="submit" disabled={status === 'sending'} className="btn-primary w-full py-3.5">
         {pilot ? (
           <>
