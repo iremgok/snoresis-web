@@ -1,6 +1,12 @@
-import { HeartPulse } from 'lucide-react';
+import { HeartPulse, ShieldAlert } from 'lucide-react';
 import { PageHeading, PageShell } from '../components/layout/PageShell';
-import { HEALTH_CONNECT_TYPES, PRIVACY_SECTIONS, PRIVACY_UPDATED } from '../data/privacy';
+import {
+  CONSENT_VERSIONS,
+  HEALTH_CONNECT_TYPES,
+  MEDICAL_DEVICE_NOTICE,
+  PRIVACY_SECTIONS,
+  PRIVACY_UPDATED,
+} from '../data/privacy';
 import { isEmbedded } from '../lib/route';
 import { useHashScroll } from '../lib/useHashScroll';
 
@@ -36,11 +42,20 @@ const PrivacyPage = () => {
     <PageShell title="Gizlilik Politikası" embedded={isEmbedded()}>
       <PageHeading eyebrow="Yasal" title="Gizlilik Politikası ve KVKK Aydınlatma Metni">
         <p>
-          Snoresis AI uygulaması, cihazları ve web sitesi kapsamında hangi verileri neden işlediğimizi, Health Connect
-          verilerini nasıl kullandığımızı ve haklarınızı açıklar.
+          Snoresis uygulaması, cihazı ve web sitesi kapsamında hangi verileri neden işlediğimizi, Health Connect
+          verilerini nasıl kullandığımızı ve haklarınızı açıklar. Metin, uygulamadaki aydınlatma metniyle aynıdır.
         </p>
-        <p className="mt-2 text-xs text-slate-500">Son güncelleme: {dateFmt.format(new Date(PRIVACY_UPDATED))}</p>
+        <p className="mt-2 text-xs text-slate-500">
+          Son güncelleme: {dateFmt.format(new Date(PRIVACY_UPDATED))} · Aydınlatma metni: {CONSENT_VERSIONS}
+        </p>
       </PageHeading>
+
+      <aside className="mb-8 rounded-2xl border border-rose-200 bg-rose-50 p-4 sm:p-5">
+        <p className="flex items-center gap-2 font-semibold text-rose-700">
+          <ShieldAlert size={17} className="shrink-0" /> Yasal Uyarı: Tıbbi Cihaz Değildir
+        </p>
+        <p className="mt-1.5 text-[0.88rem] leading-relaxed text-rose-950/80">{MEDICAL_DEVICE_NOTICE}</p>
+      </aside>
 
       <nav aria-label="İçindekiler" className="mb-10 rounded-2xl border border-line bg-white p-4 sm:p-5">
         <p className="mb-2.5 text-xs font-semibold tracking-widest text-slate-400 uppercase">İçindekiler</p>

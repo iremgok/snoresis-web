@@ -1,7 +1,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { MEDICAL_DISCLAIMER } from '../../data/legal';
-import { SITE } from '../../data/site';
+import { PROJECT, SITE } from '../../data/site';
 import { Logo } from '../ui/Emblem';
 
 interface Props {
@@ -16,10 +16,10 @@ interface Props {
 
 const YEAR = new Date().getFullYear();
 
-/** /gizlilik, /hesap-silme ve /odeme gibi tek başına açılan sayfaların ortak çerçevesi. */
+/** /gizlilik ve /hesap-silme gibi tek başına açılan sayfaların ortak çerçevesi. */
 export const PageShell = ({ title, children, embedded = false, width = 'prose' }: Props) => {
   useEffect(() => {
-    document.title = `${title} — Snoresis AI`;
+    document.title = `${title} — Snoresis`;
   }, [title]);
 
   return (
@@ -29,7 +29,7 @@ export const PageShell = ({ title, children, embedded = false, width = 'prose' }
           {embedded ? (
             <Logo />
           ) : (
-            <a href="/" aria-label="Snoresis AI ana sayfa" className="min-w-0">
+            <a href="/" aria-label="Snoresis ana sayfa" className="min-w-0">
               <Logo />
             </a>
           )}
@@ -66,7 +66,9 @@ export const PageShell = ({ title, children, embedded = false, width = 'prose' }
               </a>
             </nav>
           </div>
-          <p className="container-x pb-5 text-xs text-slate-400">© {YEAR} Snoresis AI A.Ş. Tüm hakları saklıdır.</p>
+          <p className="container-x pb-5 text-xs text-slate-400">
+            © {YEAR} Snoresis · {PROJECT.affiliation}
+          </p>
         </footer>
       )}
     </div>

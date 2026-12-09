@@ -114,7 +114,7 @@ export const HeroSection = () => (
       <div className="max-w-xl">
         <span className="eyebrow mb-5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[0.65rem] tracking-[0.14em] text-indigo-200 sm:mb-6 sm:text-xs sm:tracking-[0.18em]">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
-          Yapay zeka destekli uyku sağlığı
+          TÜBİTAK 2209-A araştırma projesi
         </span>
         {/* Mobilde ekran genişliğiyle orantılı (≈32–42px); sm ve üzeri masaüstü ölçüleri korunur */}
         <h1 className="text-[clamp(2rem,7.3vw,2.6rem)] leading-[1.05] font-bold sm:text-6xl sm:leading-[1.02] lg:text-[4.2rem]">
@@ -124,12 +124,12 @@ export const HeroSection = () => (
           </span>
         </h1>
         <p className="mt-5 max-w-lg text-base leading-relaxed text-slate-300 sm:mt-6 sm:text-lg">
-          Snoresis ile horlama ve uyku apnesini teknolojinin gücüyle kontrol edin. Daha kaliteli uykular için gelişmiş
-          çözümler.
+          Snoresis, gece boyunca SpO₂ ve nabzı izleyerek olası nefes duraksamalarını işaretleyen, yapay zeka destekli
+          bir uyku takip prototipidir. Şu an kapalı pilot çalışmada gönüllülerle test ediliyor.
         </p>
         <div className="mt-8 flex flex-wrap gap-2.5 sm:mt-9 sm:gap-3">
-          <button type="button" onClick={() => scrollToSection('urunler')} className="btn-primary group px-5 py-3 sm:px-7 sm:py-3.5">
-            Ürünleri Keşfet
+          <button type="button" onClick={() => scrollToSection('pilot')} className="btn-primary group px-5 py-3 sm:px-7 sm:py-3.5">
+            Pilot Çalışmaya Katıl
             <ArrowRight size={17} className="transition group-hover:translate-x-0.5" />
           </button>
           <button

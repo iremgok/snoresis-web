@@ -1,48 +1,35 @@
-// İletişim ve mağaza bağlantıları — yayına almadan önce gerçek değerlerle güncelleyin.
+// İletişim ve proje bilgileri tek yerde. Snoresis bir şirket değil, bir araştırma projesidir:
+// satış, fatura veya ticari unvan bilgisi burada yer almaz.
 export const SITE = {
-  email: 'destek@snoresis.com',
-  // Örnek numara — yayından önce gerçek santral numarasıyla doğrulayın.
-  phone: '+90 (232) 488 20 00',
-  phoneExt: '4025',
-  // Virgül, aramada santral bağlandıktan sonra dahili numarayı tuşlar.
-  phoneHref: 'tel:+902324882000,4025',
-  whatsappUrl: 'https://wa.me/905xxxxxxxxx',
-  address: 'İzmir Bakırçay Üniversitesi Teknoloji Geliştirme Bölgesi / İzmir, Türkiye',
+  email: 'snoresis.app@gmail.com',
+  address: 'İzmir Bakırçay Üniversitesi, Bilgisayar Mühendisliği Bölümü, İzmir',
   mapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=' +
-    encodeURIComponent('İzmir Bakırçay Üniversitesi Teknoloji Geliştirme Bölgesi'),
-  appStoreUrl: 'https://apps.apple.com/',
-  googlePlayUrl: 'https://play.google.com/store/apps',
+    'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('İzmir Bakırçay Üniversitesi'),
 };
 
-// Satıcı bilgileri Mesafeli Satış Sözleşmesi ve Ön Bilgilendirme Formu'nda gösterilir.
-// MERSİS ve vergi bilgileri boş bırakılırsa metinlerde yer almaz — yayından önce mutlaka doldurun.
-export const COMPANY = {
-  legalName: 'Snoresis AI A.Ş.',
-  address: SITE.address,
+/** Projeyi ve veri sorumlusunu tanıtan bilgiler (mobil uygulamadaki AppConstants ile aynı). */
+export const PROJECT = {
+  /** Kısa kurum satırı: alt bilgi ve yasal metinlerde kullanılır. */
+  affiliation: 'İzmir Bakırçay Üniversitesi Bilgisayar Mühendisliği — TÜBİTAK 2209-A Araştırma Projesi',
+  /** KVKK veri sorumlusu: araştırma projesinin yürütücüsü (gerçek kişi). */
+  dataControllerName: 'İrem Gök',
+  dataControllerAffiliation:
+    'İzmir Bakırçay Üniversitesi, Bilgisayar Mühendisliği Bölümü — TÜBİTAK 2209-A araştırma projesi',
   email: SITE.email,
-  phone: SITE.phone,
-  mersis: '',
-  taxOffice: '',
-  taxNumber: '',
+  /**
+   * Etik kurul durumu. Onay alındığında karar tarihi ve sayısıyla güncelleyin
+   * (ör. "… Etik Kurulu'nun 12.01.2027 tarih ve 2027/01 sayılı kararıyla onaylanmıştır.").
+   */
+  ethicsStatus:
+    'Etik kurul değerlendirme süreci devam etmektedir. Etik kurul onayı alınmadan katılımcılarla ölçüm yapılmaz; onay alındığında karar tarihi ve sayısı bu sayfada yayımlanacaktır.',
 };
 
 export const NAV_LINKS = [
   { id: 'hakkimizda', label: 'Hakkımızda' },
-  { id: 'urunler', label: 'Ürünler' },
+  { id: 'cihaz', label: 'Cihaz' },
   { id: 'ozellikler', label: 'Özellikler' },
   { id: 'uygulama', label: 'Uygulama' },
+  { id: 'pilot', label: 'Pilot Çalışma' },
   { id: 'sss', label: 'SSS' },
-  { id: 'siparis-takip', label: 'Sipariş Takip' },
   { id: 'iletisim', label: 'Bize Ulaşın' },
 ] as const;
-
-// Ürün iddiaları tek yerde: SSS ve ürün kartları buradan okur.
-// Yayından önce kendi doğrulama testlerinizin ve donanım ölçümlerinizin sonuçlarıyla eşleştirin.
-export const CLAIMS = {
-  accuracy: '%95',
-  batteryNights: 7,
-  chargeHours: 1.5,
-  returnDays: 14,
-  deliveryDays: '1–3 iş günü',
-};

@@ -5,9 +5,6 @@ import { lazy, type ComponentType } from 'react';
 const ROUTES: Record<string, ComponentType> = {
   '/gizlilik': lazy(() => import('./PrivacyPage')),
   '/hesap-silme': lazy(() => import('./AccountDeletionPage')),
-  '/odeme': lazy(() => import('./PaymentPage')),
-  '/odeme/basarili': lazy(() => import('./PaymentResultPage').then((m) => ({ default: m.PaymentSuccessPage }))),
-  '/odeme/basarisiz': lazy(() => import('./PaymentResultPage').then((m) => ({ default: m.PaymentFailurePage }))),
 };
 
 const normalize = (path: string) => path.replace(/\/+$/, '').toLowerCase() || '/';

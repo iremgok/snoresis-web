@@ -1,59 +1,40 @@
 import { useCallback, useMemo, useState, type ReactNode } from 'react';
 import { CookieBanner } from '../components/legal/CookieBanner';
 import { PolicyModal } from '../components/legal/PolicyModal';
-import type { CookieConsent, PolicyKey } from '../types';
+import type { CookieNotice, PolicyKey } from '../types';
 import { LegalContext, type LegalContextValue } from './legal';
 
-const STORAGE_KEY = 'snoresis-cookie-consent-v1';
+const STORAGE_KEY = 'snoresis-cookie-notice-v2';
 
-const loadConsent = (): CookieConsent | null => {
+const loadNotice = (): CookieNotice | null => {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? (JSON.parse(raw) as CookieConsent) : null;
+    return raw ? (JSON.parse(raw) as CookieNotice) : null;
   } catch {
     return null;
   }
 };
 
-/** `cookieBanner={false}`: mobil uygulamanın WebView'inde (çerez kullanmayan ödeme sayfası) bant gösterilmez. */
+/** `cookieBanner={false}`: mobil uygulamanın WebView'inde bilgilendirme bandı gösterilmez. */
 export const LegalProvider = ({ children, cookieBanner = true }: { children: ReactNode; cookieBanner?: boolean }) => {
   const [policy, setPolicy] = useState<PolicyKey | null>(null);
-  const [consent, setConsent] = useState<CookieConsent | null>(loadConsent);
-  const [bannerMode, setBannerMode] = useState<'summary' | 'preferences' | null>(() =>
-    loadConsent() ? null : 'summary',
-  );
+  const [showBanner, setShowBanner] = useState(() => !loadNotice());
 
-  const saveConsent = useCallback<LegalContextValue['saveConsent']>((choice) => {
-    const next: CookieConsent = { necessary: true, ...choice, decidedAt: new Date().toISOString() };
-    setConsent(next);
-    setBannerMode(null);
+  const acknowledge = useCallback(() => {
+    setShowBanner(false);
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ acknowledgedAt: new Date().toISOString() } satisfies CookieNotice));
     } catch {
-      // Depolama kapalıysa tercih yalnızca bu oturum için geçerli olur.
+      // Depolama kapalıysa bant yalnızca bu oturum için kapanır.
     }
   }, []);
 
-  const openCookiePreferences = useCallback(() => setBannerMode('preferences'), []);
-
-  const value = useMemo<LegalContextValue>(
-    () => ({ openPolicy: setPolicy, consent, saveConsent, openCookiePreferences }),
-    [consent, saveConsent, openCookiePreferences],
-  );
+  const value = useMemo<LegalContextValue>(() => ({ openPolicy: setPolicy }), []);
 
   return (
     <LegalContext.Provider value={value}>
       {children}
-      {cookieBanner && bannerMode && (
-        <CookieBanner
-          mode={bannerMode}
-          initial={consent}
-          onModeChange={setBannerMode}
-          onSave={saveConsent}
-          onOpenPolicy={() => setPolicy('cookies')}
-        />
-      )}
-      {/* Ödeme modalının ve çerez bandının üstünde açılır */}
+      {cookieBanner && showBanner && <CookieBanner onAcknowledge={acknowledge} onOpenPolicy={() => setPolicy('cookies')} />}
       {policy && <PolicyModal policy={policy} onClose={() => setPolicy(null)} />}
     </LegalContext.Provider>
   );

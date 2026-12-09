@@ -15,10 +15,10 @@ const DELETED = [
   'Akıllı saat / Health Connect üzerinden alınıp saklanan ölçümleriniz',
   'Acil durum kayıtlarınız ve profil bilgileriniz (yaş, boy, kilo vb.)',
   'Şifreli bulut yedeğiniz',
+  'QR bağlantılı yüklenen doktor raporlarınız (PDF kopyaları); QR bağlantıları artık açılmaz',
 ];
 
 const RETAINED = [
-  'Sipariş ve fatura kayıtları, vergi mevzuatı gereği 10 yıl saklanır; bu kayıtlar sağlık verisi içermez.',
   'Telefonunuzdaki yerel veriler uygulamayı kaldırdığınızda silinir.',
   'Health Connect’teki kayıtlar Health Connect’e aittir; oradan ayrıca silebilirsiniz.',
 ];
@@ -99,8 +99,12 @@ const AccountDeletionPage = () => {
     <PageShell title="Hesap ve Veri Silme" embedded={isEmbedded()}>
       <PageHeading eyebrow="Hesap" title="Hesap ve Veri Silme">
         <p>
-          Snoresis AI hesabınızı ve hesabınıza bağlı tüm verileri kalıcı olarak silebilirsiniz. Hesap sahibi olduğunuzu
-          doğrulamak için kayıtlı e-posta adresinize tek kullanımlık bir kod göndeririz.
+          Snoresis bulut sürümündeki hesabınızı ve hesabınıza bağlı tüm verileri kalıcı olarak silebilirsiniz. Hesap
+          sahibi olduğunuzu doğrulamak için kayıtlı e-posta adresinize tek kullanımlık bir kod göndeririz.
+        </p>
+        <p className="mt-2 text-xs text-slate-500">
+          Pilot sürümünde hesap yoktur: veriler yalnızca telefonunuzda tutulur ve uygulamadaki “Tüm Verileri Sil” ile
+          ya da uygulamayı kaldırarak silinir.
         </p>
       </PageHeading>
 
@@ -203,7 +207,7 @@ const AccountDeletionPage = () => {
 
         <aside className="space-y-4 text-sm">
           <div className="rounded-3xl border border-line bg-white p-5">
-            <p className="font-semibold text-ink">Silinen veriler</p>
+            <p className="font-semibold text-ink">Silinen veriler (bulut sürümü)</p>
             <ul className="mt-2.5 space-y-1.5 text-slate-600">
               {DELETED.map((d) => (
                 <li key={d} className="flex gap-2.5">

@@ -1,36 +1,26 @@
 import { useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react';
-import { ArrowUpRight, CircleCheck, Mail, MapPin, MessageCircle, Phone, Send, type LucideIcon } from 'lucide-react';
+import { ArrowUpRight, CircleCheck, FlaskConical, Mail, MapPin, Send, type LucideIcon } from 'lucide-react';
 import { useLegal } from '../../context/legal';
 import { useToast } from '../../context/toast';
-import { SITE } from '../../data/site';
-import { sendContactMessage } from '../../lib/contact';
+import { PROJECT, SITE } from '../../data/site';
+import { submitForm } from '../../lib/contact';
 import { Field, TextAreaField } from '../ui/FormField';
-import { PhoneNumber } from '../ui/PhoneNumber';
 import { RobotCheck, type RobotCheckState } from '../ui/RobotCheck';
 import { SnoresisLoading } from '../ui/SnoresisLoading';
 
-const CHANNELS: { icon: LucideIcon; label: string; value: ReactNode; href: string; external?: boolean; accent: string }[] = [
-  {
-    icon: Phone,
-    label: 'Dahili Tel',
-    value: <PhoneNumber />,
-    href: SITE.phoneHref,
-    accent: 'bg-brand/10 text-brand',
-  },
+const CHANNELS: { icon: LucideIcon; label: string; value: ReactNode; href?: string; external?: boolean; accent: string }[] = [
   {
     icon: Mail,
     label: 'E-posta',
     value: SITE.email,
     href: `mailto:${SITE.email}`,
-    accent: 'bg-slate-500/10 text-slate-600',
+    accent: 'bg-brand/10 text-brand',
   },
   {
-    icon: MessageCircle,
-    label: 'WhatsApp Destek Hattı',
-    value: 'Hemen yazın',
-    href: SITE.whatsappUrl,
-    external: true,
-    accent: 'bg-emerald-500/10 text-emerald-600',
+    icon: FlaskConical,
+    label: 'Proje',
+    value: PROJECT.affiliation,
+    accent: 'bg-slate-500/10 text-slate-600',
   },
   {
     icon: MapPin,
@@ -69,7 +59,7 @@ const ContactForm = () => {
   const { openPolicy } = useLegal();
   const [form, setForm] = useState<Form>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'mail-app'>('idle');
   const [sentTo, setSentTo] = useState('');
   const [captcha, setCaptcha] = useState<RobotCheckState>('idle');
   // Bal küpü: insanlar görmez, botlar doldurur
@@ -113,27 +103,36 @@ const ContactForm = () => {
       return;
     }
     try {
-      await sendContactMessage({ name: form.name.trim(), email, message: form.message.trim() });
+      const result = await submitForm({ kind: 'contact', name: form.name.trim(), email, message: form.message.trim() });
       setSentTo(email);
       setForm(EMPTY);
       setCaptcha('idle');
-      setStatus('sent');
+      setStatus(result);
     } catch (err) {
       setStatus('idle');
       notifyError(err, SEND_FAILED, 'Mesajınız gönderilemedi. Lütfen internet bağlantınızı ve alanları kontrol ediniz.');
     }
   };
 
-  if (status === 'sent') {
+  if (status === 'sent' || status === 'mail-app') {
     return (
       <div role="status" className="flex h-full flex-col items-center justify-center py-10 text-center">
         <span className="grid h-16 w-16 place-items-center rounded-full bg-emerald-500 text-white">
-          <CircleCheck size={32} />
+          {status === 'sent' ? <CircleCheck size={32} /> : <Mail size={30} />}
         </span>
-        <h3 className="mt-5 text-2xl font-bold text-ink">Mesajınız alındı!</h3>
+        <h3 className="mt-5 text-2xl font-bold text-ink">{status === 'sent' ? 'Mesajınız alındı!' : 'E-postanız hazır'}</h3>
         <p className="mt-2 max-w-xs text-sm leading-relaxed text-slate-500">
-          Teşekkürler. Ekibimiz en kısa sürede <span className="font-semibold text-ink">{sentTo}</span> adresinden size
-          dönüş yapacak.
+          {status === 'sent' ? (
+            <>
+              Teşekkürler. En kısa sürede <span className="font-semibold text-ink">{sentTo}</span> adresinize dönüş
+              yapacağız.
+            </>
+          ) : (
+            <>
+              E-posta uygulamanızda hazır bir mesaj açıldı; göndermek için <span className="font-semibold text-ink">Gönder</span>’e
+              basın. Açılmadıysa <span className="font-semibold text-ink">{SITE.email}</span> adresine yazabilirsiniz.
+            </>
+          )}
         </p>
         <button type="button" onClick={() => setStatus('idle')} className="btn-ghost mt-6">
           Yeni mesaj gönder
@@ -202,8 +201,8 @@ export const ContactSection = () => (
         </span>
         <h2 className="section-title text-ink">Bizimle İletişime Geçin</h2>
         <p className="mt-5 max-w-lg leading-relaxed text-slate-600">
-          Ürünler, siparişiniz ya da uygulama hakkında sorularınız mı var? Formu doldurun ya da doğrudan arayın; ekibimiz
-          size yardımcı olmaktan mutluluk duyar.
+          Proje, pilot çalışma ya da uygulama hakkında sorularınız mı var? Formu doldurun ya da doğrudan e-posta
+          gönderin; size en kısa sürede dönüş yapalım.
         </p>
       </div>
 
@@ -215,13 +214,9 @@ export const ContactSection = () => (
         </div>
 
         <ul className="grid content-start gap-2 sm:gap-3">
-          {CHANNELS.map(({ icon: Icon, label, value, href, external, accent }) => (
-            <li key={label}>
-              <a
-                href={href}
-                {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                className="group flex items-center gap-3 rounded-2xl border border-line bg-white p-3 shadow-soft sm:gap-4 transition hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-lift sm:p-5"
-              >
+          {CHANNELS.map(({ icon: Icon, label, value, href, external, accent }) => {
+            const body = (
+              <>
                 <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg sm:h-11 sm:w-11 sm:rounded-xl ${accent}`}>
                   <Icon size={20} className="h-4 w-4 sm:h-5 sm:w-5" />
                 </span>
@@ -231,13 +226,29 @@ export const ContactSection = () => (
                     {value}
                   </span>
                 </span>
-                <ArrowUpRight
-                  size={18}
-                  className="h-4 w-4 shrink-0 sm:h-[18px] sm:w-[18px] text-slate-300 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand"
-                />
-              </a>
-            </li>
-          ))}
+              </>
+            );
+            const card = 'flex items-center gap-3 rounded-2xl border border-line bg-white p-3 shadow-soft sm:gap-4 sm:p-5';
+            return (
+              <li key={label}>
+                {href ? (
+                  <a
+                    href={href}
+                    {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    className={`group ${card} transition hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-lift`}
+                  >
+                    {body}
+                    <ArrowUpRight
+                      size={18}
+                      className="h-4 w-4 shrink-0 sm:h-[18px] sm:w-[18px] text-slate-300 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand"
+                    />
+                  </a>
+                ) : (
+                  <div className={card}>{body}</div>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </div>
     </div>

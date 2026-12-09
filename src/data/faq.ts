@@ -1,41 +1,50 @@
 import type { FaqItem } from '../types';
-import { CLAIMS } from './site';
 
 export const FAQ: FaqItem[] = [
   {
     id: 'nedir',
     question: 'Snoresis nedir ve ne işe yarar?',
     answer: [
-      'Snoresis, horlama ve nefes duraksamalarını evde takip etmenizi sağlayan akıllı bir bileklik, isteğe bağlı parmak klipsi ve mobil uygulamadır. Gece boyunca SpO₂, nabız ve nefes ritminizi ölçer; sabah size okunabilir bir uyku raporu sunar.',
+      'Snoresis, İzmir Bakırçay Üniversitesi Bilgisayar Mühendisliği’nde TÜBİTAK 2209-A kapsamında geliştirilen bir araştırma prototipidir. Tek bir cihaz (parmak modülü + bilek ünitesi) ve bir Android uygulamasından oluşur.',
+      'Cihaz gece boyunca SpO₂ ve nabzı ölçer; uygulama olası nefes duraksamalarını işaretler ve sabah okunabilir bir uyku raporu sunar.',
     ],
   },
   {
     id: 'kullanim',
-    question: 'Snoresis Cihazı ve şarj ünitesi nasıl kullanılır?',
+    question: 'Cihaz nasıl kullanılır?',
     answer: [
-      'Yatmadan önce bilekliği takın (dilerseniz Parmak Klipsi Pro’yu da parmağınıza yerleştirin) ve uygulamada “Uykuyu Başlat”a dokunun. Sabah bilekliği manyetik şarj ünitesine bırakmanız yeterli; mıknatıs cihazı kendiliğinden hizalar ve veriler telefonunuza otomatik aktarılır.',
+      'Yatmadan önce bilek ünitesini takıp parmak modülünü parmağınıza yerleştirmeniz yeterli. Ayrıca bir düğmeye basmanız gerekmez: cihaz telefonunuza bağlıyken ve parmağınız sensördeyken gece modu kendiliğinden açılır, parmağınızı çıkardığınızda kapanır.',
+      'Ölçümler gece boyunca Bluetooth ile telefonunuza aktarılır; sabah raporunuz uygulamada hazır olur.',
     ],
   },
   {
     id: 'dogruluk',
-    question: 'Doğruluk oranı nedir?',
+    question: 'Ölçümler ne kadar doğru?',
     answer: [
-      `Yapay zeka algoritmamız uyku verilerinizi ${CLAIMS.accuracy}’e varan analitik doğrulukla işleyerek nefes duraksamalarını tespit eder.`,
-      'Ancak Snoresis AI, uyku sağlığınızı takip etmenize yardımcı olan destekleyici bir sağlıklı yaşam (wellness) teknolojisidir; klinik teşhis için sertifikalandırılmış bir tıbbi cihaz değildir. Raporunuzda dikkat çeken bir bulgu varsa bir uzman hekime danışmanızı öneririz.',
+      'Doğrulama çalışması henüz tamamlanmadı. Pilot çalışmada cihazın ölçümleri referans bir oksimetreyle karşılaştırılıyor; sonuçlar çalışma tamamlandığında paylaşılacak.',
+      'Snoresis tescilli bir tıbbi cihaz değildir; tanı koymaz ve uyku testinin (polisomnografi) yerine geçmez. Raporunuzda dikkat çeken bir bulgu varsa bir hekime danışın.',
     ],
   },
   {
-    id: 'sarj',
-    question: 'Şarjı ne kadar süre dayanır?',
+    id: 'satin-alma',
+    question: 'Cihazı satın alabilir miyim?',
     answer: [
-      `Tam dolu bir bileklik ${CLAIMS.batteryNights} geceye kadar dayanır ve yaklaşık ${CLAIMS.chargeHours.toLocaleString('tr-TR')} saatte tamamen şarj olur. Pil azaldığında uygulama sizi akşamdan uyarır.`,
+      'Hayır. Snoresis şu an satışta değildir ve fiyatı belirlenmemiştir. Sağlık ölçümü yapan bir cihaz olduğu için tıbbi cihaz mevzuatı kapsamındaki izinler alınmadan satışa sunulmayacaktır.',
+      'Gelişmelerden haberdar olmak için e-postanızı bırakabilir ya da pilot çalışmaya katılmak için başvurabilirsiniz.',
     ],
   },
   {
-    id: 'teslimat',
-    question: 'Sipariş ettiğim ürün kaç günde teslim edilir ve kargo ücreti var mıdır?',
+    id: 'pilot',
+    question: 'Pilot çalışmaya kimler katılabilir?',
     answer: [
-      `Kargo ücretsizdir. Siparişiniz 24 saat içinde kargoya verilir ve genellikle ${CLAIMS.deliveryDays} içinde elinizde olur. Siparişinizin nerede olduğunu Sipariş Takip bölümünden görebilirsiniz.`,
+      '18 yaşını doldurmuş ve Android telefonu olan gönüllüler başvurabilir. Katılım ücretsizdir; gönüllü onam formu imzalanmadan ölçüm yapılmaz ve çalışmadan dilediğiniz an ayrılabilirsiniz.',
+    ],
+  },
+  {
+    id: 'veri',
+    question: 'Verilerim nerede saklanıyor?',
+    answer: [
+      'Pilot sürümünde tüm ölçümler yalnızca telefonunuzda, şifreli olarak saklanır; hesap, sunucu veya bulut eşitleme yoktur. Ses hiçbir aşamada kaydedilmez. Ayrıntılar Gizlilik Politikası’nda yer alır.',
     ],
   },
 ];

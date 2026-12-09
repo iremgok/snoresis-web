@@ -19,8 +19,8 @@ export const FaqSection = () => {
             Sıkça Sorulan Sorular
           </h2>
           <p className="mt-5 max-w-sm leading-relaxed text-slate-600">
-            Cihaz, teslimat ve iade hakkında en çok merak edilenleri derledik. Aradığınızı bulamazsanız ekibimiz bir
-            mesaj uzağınızda.
+            Cihaz, pilot çalışma ve verileriniz hakkında en çok merak edilenleri derledik. Aradığınızı bulamazsanız bir
+            mesaj uzağınızdayız.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a

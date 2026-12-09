@@ -1,10 +1,10 @@
-import { Brain, Cpu, Stethoscope } from 'lucide-react';
+import { Brain, Cpu, FlaskConical } from 'lucide-react';
 import { SoundwaveMesh } from '../ui/SoundwaveMesh';
 
 const PILLARS = [
-  { icon: Stethoscope, title: 'Uyku uzmanları', text: 'Klinik bilgi ve saha deneyimi' },
-  { icon: Cpu, title: 'Mühendislik', text: 'Bilgisayar ve yazılım ekipleri' },
-  { icon: Brain, title: 'Yapay zeka', text: 'Apne ve horlama örüntü analizi' },
+  { icon: FlaskConical, title: 'Araştırma', text: 'TÜBİTAK 2209-A destekli proje' },
+  { icon: Cpu, title: 'Mühendislik', text: 'Cihaz, gömülü yazılım ve uygulama' },
+  { icon: Brain, title: 'Yapay zeka', text: 'Olası apne ve horlama örüntü analizi' },
 ];
 
 // Yay yolu: merkez (cx, cy), yarıçap r, derece cinsinden başlangıç/bitiş (0 = tepe, saat yönü)
@@ -151,7 +151,7 @@ const AboutVisual = () => (
       <span className="flex items-center gap-1.5">
         <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> AI nabız analizi
       </span>
-      <span className="text-violet">Apne · 02:14</span>
+      <span className="text-violet">Olası duraksama · 02:14</span>
     </div>
   </div>
 );
@@ -167,17 +167,18 @@ export const AboutSection = () => (
           Hakkımızda
         </p>
         <h2 className="section-title-compact text-ink">
-          Uyku Sağlığında <span className="text-brand">Yenilikçi</span> Çözümler
+          Uyku Sağlığı İçin Bir <span className="text-brand">Araştırma</span> Projesi
         </h2>
         <div className="mt-7 space-y-4 text-[1.05rem] leading-relaxed text-slate-600">
           <p>
-            Snoresis, uyku sağlığı teknolojileri alanında öncü bir firmadır. Misyonumuz, herkesin kaliteli ve sağlıklı
-            bir uyku deneyimi yaşamasını sağlamaktır.
+            Snoresis, İzmir Bakırçay Üniversitesi Bilgisayar Mühendisliği’nde TÜBİTAK 2209-A kapsamında yürütülen bir
+            araştırma projesidir. Amacımız, horlama ve uyku apnesi riskinin evde, kolayca ön taramasına yardımcı olacak
+            bir cihaz ve mobil uygulama geliştirmek.
           </p>
           <p>
-            Türkiye'nin önde gelen uyku uzmanları ve bilgisayar/yazılım mühendisleri ile çalışarak horlama ve uyku
-            apnesi gibi problemlere <strong className="font-semibold text-ink">yapay zeka destekli</strong> akıllı
-            çözümler üretiyoruz.
+            Gece boyunca toplanan SpO₂ ve nabız ölçümlerini <strong className="font-semibold text-ink">yapay zeka
+            destekli</strong> yöntemlerle analiz ederek olası nefes duraksamalarını işaretliyoruz. Proje kapalı pilot
+            aşamasındadır; cihaz satışta değildir ve tescilli bir tıbbi cihaz değildir.
           </p>
         </div>
 
