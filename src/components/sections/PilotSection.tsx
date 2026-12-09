@@ -4,7 +4,6 @@ import {
   CircleCheck,
   ClipboardList,
   FileSignature,
-  Mail,
   MoonStar,
   PackageOpen,
   ShieldCheck,
@@ -62,7 +61,7 @@ const SignupForm = () => {
   const [android, setAndroid] = useState(false);
   const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'mail-app'>('idle');
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
   // Bal küpü: insanlar görmez, botlar doldurur
   const [trap, setTrap] = useState('');
   const [token, setToken] = useState<string | null>(null);
@@ -90,7 +89,7 @@ const SignupForm = () => {
     }
     setStatus('sending');
     try {
-      const result = await submitForm(
+      await submitForm(
         pilot
           ? {
               kind: 'pilot',
@@ -109,7 +108,7 @@ const SignupForm = () => {
               website: trap,
             },
       );
-      setStatus(result);
+      setStatus('sent');
     } catch (err) {
       setStatus('idle');
       renewCaptcha();
@@ -125,31 +124,20 @@ const SignupForm = () => {
     setConsent(false);
   };
 
-  if (status === 'sent' || status === 'mail-app') {
+  if (status === 'sent') {
     return (
       <div role="status" className="flex flex-col items-center justify-center py-10 text-center">
         <span className="grid h-16 w-16 place-items-center rounded-full bg-emerald-500 text-white">
-          {status === 'sent' ? <CircleCheck size={32} /> : <Mail size={30} />}
+          <CircleCheck size={32} />
         </span>
         <h3 className="mt-5 text-2xl font-bold text-ink">
-          {status === 'sent' ? (pilot ? 'Başvurunuz alındı!' : 'Listeye eklendiniz!') : 'E-postanız hazır'}
+          {pilot ? 'Başvurunuz alındı!' : 'Listeye eklendiniz!'}
         </h3>
         <p className="mt-2 max-w-xs text-sm leading-relaxed text-slate-500">
-          {status === 'sent' ? (
-            pilot ? (
-              <>Başvurunuzu değerlendirip <span className="font-semibold text-ink">{email.trim()}</span> adresinden size döneceğiz.</>
-            ) : (
-              <>Gelişmeleri <span className="font-semibold text-ink">{email.trim()}</span> adresine bildireceğiz.</>
-            )
+          {pilot ? (
+            <>Başvurunuzu değerlendirip <span className="font-semibold text-ink">{email.trim()}</span> adresinden size döneceğiz.</>
           ) : (
-            <>
-              E-posta uygulamanızda hazır bir mesaj açıldı. Göndermek için <span className="font-semibold text-ink">Gönder</span>’e
-              basmayı unutmayın. Açılmadıysa{' '}
-              <a href={`mailto:${PROJECT.email}`} className="font-semibold text-brand">
-                {PROJECT.email}
-              </a>{' '}
-              adresine yazabilirsiniz.
-            </>
+            <>Gelişmeleri <span className="font-semibold text-ink">{email.trim()}</span> adresine bildireceğiz.</>
           )}
         </p>
         <button type="button" onClick={reset} className="btn-ghost mt-6">

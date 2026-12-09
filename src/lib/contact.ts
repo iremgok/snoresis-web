@@ -2,8 +2,7 @@ import { SITE } from '../data/site';
 import { ApiError, FriendlyError, postJson } from './errors';
 
 // Formlar /api/contact üzerinden doğrudan e-postayla gönderilir (Gmail SMTP + Turnstile doğrulaması).
-// Sunucu yapılandırılmamışsa (503) ya da uç yoksa (404, ör. `npm run dev`) mesaj kaybolmasın diye
-// ziyaretçinin e-posta uygulaması hazır bir mesajla açılır.
+// Ziyaretçinin e-posta uygulaması hiçbir durumda açılmaz.
 const ENDPOINT = '/api/contact';
 
 export type SubmissionKind = 'contact' | 'notify' | 'pilot';
@@ -21,34 +20,17 @@ export interface Submission {
   website?: string;
 }
 
-const SUBJECTS: Record<SubmissionKind, string> = {
-  contact: 'Snoresis — İletişim formu',
-  notify: 'Snoresis — Haberdar ol',
-  pilot: 'Snoresis — Pilot çalışma başvurusu',
-};
-
-const mailtoFor = ({ kind, email, name, message, details }: Submission) => {
-  const lines = [
-    name && `Ad Soyad: ${name}`,
-    `E-posta: ${email}`,
-    ...Object.entries(details ?? {}).map(([k, v]) => `${k}: ${v}`),
-    message && `\n${message}`,
-  ].filter(Boolean);
-  return `mailto:${SITE.email}?subject=${encodeURIComponent(SUBJECTS[kind])}&body=${encodeURIComponent(lines.join('\n'))}`;
-};
-
-/**
- * Formu gönderir. `'sent'`: sunucu e-postayı iletti. `'mail-app'`: sunucu kullanılamadığı için
- * e-posta uygulaması hazır bir mesajla açıldı; ziyaretçinin "Gönder"e basması gerekir.
- */
-export const submitForm = async (data: Submission): Promise<'sent' | 'mail-app'> => {
+/** Formu gönderir; başarısız olursa kullanıcıya gösterilecek bir hata fırlatır. */
+export const submitForm = async (data: Submission): Promise<void> => {
   try {
     await postJson(ENDPOINT, data);
-    return 'sent';
   } catch (err) {
     if (err instanceof ApiError && (err.status === 404 || err.status === 503)) {
-      window.location.href = mailtoFor(data);
-      return 'mail-app';
+      // Sunucu ucu yok (ör. `npm run dev`) ya da Gmail/Turnstile anahtarları girilmemiş
+      throw new FriendlyError(
+        `Form şu anda gönderilemiyor. Lütfen ${SITE.email} adresine doğrudan yazın.`,
+        'Gönderim geçici olarak kapalı',
+      );
     }
     if (err instanceof ApiError && err.status === 403) {
       throw new FriendlyError('Robot doğrulaması geçersiz ya da süresi dolmuş. Lütfen kutuyu yeniden doğrulayın.', 'Doğrulama gerekli');

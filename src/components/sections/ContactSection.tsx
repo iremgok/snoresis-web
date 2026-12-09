@@ -48,7 +48,7 @@ const validate = (f: Form, token: string | null): Errors => {
   const e: Errors = {};
   if (f.name.trim().length < 3) e.name = 'Lütfen adınızı ve soyadınızı girin';
   if (!/^\S+@\S+\.\S+$/.test(f.email.trim())) e.email = 'Geçerli bir e-posta adresi girin';
-  if (f.message.trim().length < 10) e.message = 'Mesajınız en az 10 karakter olmalı';
+  if (!f.message.trim()) e.message = 'Lütfen mesajınızı yazın';
   if (TURNSTILE_SITE_KEY && !token) e.captcha = 'Lütfen robot olmadığınızı doğrulayın';
   return e;
 };
@@ -60,7 +60,7 @@ const ContactForm = () => {
   const { openPolicy } = useLegal();
   const [form, setForm] = useState<Form>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
-  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'mail-app'>('idle');
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent'>('idle');
   const [sentTo, setSentTo] = useState('');
   const [token, setToken] = useState<string | null>(null);
   // Her gönderimden sonra yeni doğrulama için Turnstile yeniden oluşturulur
@@ -100,7 +100,7 @@ const ContactForm = () => {
     const email = form.email.trim();
     try {
       // Bal küpü doluysa sunucu başarılı görünür ama hiçbir şey göndermez
-      const result = await submitForm({
+      await submitForm({
         kind: 'contact',
         name: form.name.trim(),
         email,
@@ -110,7 +110,7 @@ const ContactForm = () => {
       });
       setSentTo(email);
       setForm(EMPTY);
-      setStatus(result);
+      setStatus('sent');
     } catch (err) {
       setStatus('idle');
       // Token tek kullanımlıktır: hata sonrası yeniden doğrulama istenir
@@ -120,25 +120,16 @@ const ContactForm = () => {
     }
   };
 
-  if (status === 'sent' || status === 'mail-app') {
+  if (status === 'sent') {
     return (
       <div role="status" className="flex h-full flex-col items-center justify-center py-10 text-center">
         <span className="grid h-16 w-16 place-items-center rounded-full bg-emerald-500 text-white">
-          {status === 'sent' ? <CircleCheck size={32} /> : <Mail size={30} />}
+          <CircleCheck size={32} />
         </span>
-        <h3 className="mt-5 text-2xl font-bold text-ink">{status === 'sent' ? 'Mesajınız alındı!' : 'E-postanız hazır'}</h3>
+        <h3 className="mt-5 text-2xl font-bold text-ink">Mesajınız alındı!</h3>
         <p className="mt-2 max-w-xs text-sm leading-relaxed text-slate-500">
-          {status === 'sent' ? (
-            <>
-              Teşekkürler. En kısa sürede <span className="font-semibold text-ink">{sentTo}</span> adresinize dönüş
-              yapacağız.
-            </>
-          ) : (
-            <>
-              E-posta uygulamanızda hazır bir mesaj açıldı; göndermek için <span className="font-semibold text-ink">Gönder</span>’e
-              basın. Açılmadıysa <span className="font-semibold text-ink">{SITE.email}</span> adresine yazabilirsiniz.
-            </>
-          )}
+          Teşekkürler. En kısa sürede <span className="font-semibold text-ink">{sentTo}</span> adresinize dönüş
+          yapacağız.
         </p>
         <button
           type="button"

@@ -8,7 +8,7 @@
 //
 // Ortam: TURNSTILE_SECRET_KEY, GMAIL_USER (snoresis.app@gmail.com),
 //        GMAIL_APP_PASSWORD (Google hesabı > Güvenlik > Uygulama şifreleri; 2 adımlı doğrulama gerekir).
-// Eksikse 503 döner; site bu durumda ziyaretçinin e-posta uygulamasını açar.
+// Eksikse 503 döner; site ziyaretçiye e-posta adresine doğrudan yazmasını söyler.
 
 import nodemailer from 'nodemailer';
 import { json, readJson } from './_lib/http.js';
@@ -85,7 +85,7 @@ export async function POST(req: Request) {
   const message = multiLine(body.message, 3000);
   if (!EMAIL_RE.test(email)) return json(400, { error: 'invalid_email' });
   if (kind !== 'notify' && name.length < 3) return json(400, { error: 'invalid_name' });
-  if (kind === 'contact' && message.length < 10) return json(400, { error: 'invalid_message' });
+  if (kind === 'contact' && !message) return json(400, { error: 'invalid_message' });
 
   const token = oneLine(body.token, 4096);
   if (!token) return json(403, { error: 'captcha_required' });
