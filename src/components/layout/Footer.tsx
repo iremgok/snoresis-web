@@ -15,8 +15,8 @@ const MODAL_LINKS: { key: PolicyKey; label: string }[] = [
   { key: 'cookies', label: 'Çerez Politikası' },
 ];
 
-const heading = 'mb-2.5 text-xs sm:mb-4 font-semibold tracking-widest text-white/40 uppercase';
-const link = 'cursor-pointer text-left transition hover:text-white';
+const heading = 'mb-2.5 text-xs sm:mb-4 font-semibold tracking-widest text-white/65 uppercase';
+const link = 'inline-flex min-h-6 cursor-pointer items-center text-left transition hover:text-white';
 
 export const Footer = () => {
   const { openPolicy } = useLegal();
@@ -40,7 +40,7 @@ export const Footer = () => {
         </div>
         <nav aria-label="Alt menü">
           <p className={heading}>Sayfa</p>
-          <ul className="space-y-1.5 text-sm sm:space-y-2.5">
+          <ul className="space-y-0 text-sm sm:space-y-1">
             {NAV_LINKS.map((l) => (
               <li key={l.id}>
                 <a href={`#${l.id}`} onClick={(e) => go(e, l.id)} className={link}>
@@ -52,7 +52,7 @@ export const Footer = () => {
         </nav>
         <nav aria-label="Yasal">
           <p className={heading}>Yasal</p>
-          <ul className="space-y-1.5 text-sm sm:space-y-2.5">
+          <ul className="space-y-0 text-sm sm:space-y-1">
             <li>
               <a href="/gizlilik" className={link}>
                 Gizlilik Politikası
@@ -74,9 +74,9 @@ export const Footer = () => {
         </nav>
         <div>
           <p className={heading}>İletişim</p>
-          <ul className="space-y-1.5 text-sm sm:space-y-2.5">
+          <ul className="space-y-0 text-sm sm:space-y-1">
             <li>
-              <span className="text-white/45">Sorumlu:</span> {PROJECT.dataControllerName}
+              <span className="text-white/65">Sorumlu:</span> {PROJECT.dataControllerName}
             </li>
             <li>
               <a href={`mailto:${SITE.email}`} className={`${link} break-all`}>
@@ -90,7 +90,7 @@ export const Footer = () => {
 
       <div className="border-t border-white/10">
         <div className="container-x py-4 sm:py-6">
-          <p className="max-w-2xl text-xs leading-relaxed text-white/45">{MEDICAL_DISCLAIMER}</p>
+          <p className="max-w-2xl text-xs leading-relaxed text-white/65">{MEDICAL_DISCLAIMER}</p>
         </div>
       </div>
 

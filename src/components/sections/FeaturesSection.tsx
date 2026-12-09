@@ -18,14 +18,14 @@ const ApneaGlyph = () => (
 const VitalsGlyph = () => (
   <div className="flex flex-wrap items-end gap-x-4 gap-y-1 sm:gap-6">
     <div>
-      <p className="text-[0.65rem] tracking-wider text-white/50 uppercase">SpO₂</p>
-      <p className="font-display text-xl font-semibold tabular-nums sm:text-2xl">%96</p>
+      <p className="text-[0.7rem] tracking-wider text-white/70 uppercase">SpO₂</p>
+      <div className="font-display text-xl font-semibold tabular-nums sm:text-2xl">%96</div>
     </div>
     <div>
-      <p className="text-[0.65rem] tracking-wider text-white/50 uppercase">Nabız</p>
-      <p className="font-display text-xl font-semibold tabular-nums sm:text-2xl">
-        61<span className="ml-1 text-xs text-white/50">bpm</span>
-      </p>
+      <p className="text-[0.7rem] tracking-wider text-white/70 uppercase">Nabız</p>
+      <div className="font-display text-xl font-semibold tabular-nums sm:text-2xl">
+        61<span className="ml-1 text-xs text-white/70">bpm</span>
+      </div>
     </div>
   </div>
 );
@@ -42,7 +42,7 @@ const ReportGlyph = () => (
     <p className="min-w-0 text-[0.7rem] leading-snug break-words text-white/60 sm:text-xs">
       Uyku_Raporu.pdf
       <br />
-      <span className="text-white/40">Doktorunuzla paylaşın</span>
+      <span className="text-white/65">Doktorunuzla paylaşın</span>
     </p>
   </div>
 );
@@ -120,7 +120,7 @@ export const FeaturesSection = () => (
               <span className="grid h-9 w-9 place-items-center rounded-xl border border-white/15 bg-white/10 sm:h-10 sm:w-10">
                 <Icon size={19} className="h-[17px] w-[17px] sm:h-[19px] sm:w-[19px]" />
               </span>
-              <span className="font-display text-xs font-semibold text-white/30 tabular-nums sm:text-sm">0{i + 1}</span>
+              <span className="font-display text-xs font-semibold text-white/60 tabular-nums sm:text-sm">0{i + 1}</span>
             </div>
             <h3 className="mt-3 text-[0.95rem] leading-snug font-semibold sm:mt-4 sm:text-lg sm:leading-normal">{title}</h3>
             <p className="mt-1 flex-1 text-xs leading-relaxed text-white/65 sm:text-sm">{text}</p>

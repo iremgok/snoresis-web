@@ -57,7 +57,7 @@ const RiskGauge = () => (
         strokeDasharray={`${(SCORE / 100) * GAUGE_C} ${GAUGE_C}`}
       />
     </svg>
-    <p className="relative font-display text-[2.4rem] leading-none font-extrabold text-slate-900 tabular-nums">{SCORE}</p>
+    <div className="relative font-display text-[2.4rem] leading-none font-extrabold text-slate-900 tabular-nums">{SCORE}</div>
   </div>
 );
 

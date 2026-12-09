@@ -20,6 +20,11 @@ const YEAR = new Date().getFullYear();
 export const PageShell = ({ title, children, embedded = false, width = 'prose' }: Props) => {
   useEffect(() => {
     document.title = `${title} — Snoresis`;
+    // Alt sayfa kendi adresine kanonikleşsin (index.html'deki varsayılan ana sayfayı gösterir)
+    const url = `https://snoresis.vercel.app${window.location.pathname.replace(/\/+$/, '')}`;
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', url);
+    document.querySelector('meta[property="og:url"]')?.setAttribute('content', url);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', document.title);
   }, [title]);
 
   return (
@@ -66,7 +71,7 @@ export const PageShell = ({ title, children, embedded = false, width = 'prose' }
               </a>
             </nav>
           </div>
-          <p className="container-x pb-5 text-xs text-slate-400">
+          <p className="container-x pb-5 text-xs text-slate-500">
             © {YEAR} Snoresis · {PROJECT.affiliation}
           </p>
         </footer>

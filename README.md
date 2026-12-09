@@ -29,7 +29,7 @@ src/
 - **Etik kurul:** onay alındığında `src/data/site.ts` → `PROJECT.ethicsStatus` metnini karar tarihi ve sayısıyla güncelleyin.
 - **Formlar** (iletişim, “Haberdar Ol”, pilot başvurusu) `/api/contact` üzerinden doğrudan `snoresis.app@gmail.com` adresine e-posta olarak gönderilir (Gmail SMTP). “Ben robot değilim” kutusu Cloudflare Turnstile'dır ve token sunucuda doğrulanır. Anahtarlar girilmemişse form gönderilmez ve ziyaretçiye e-posta adresine doğrudan yazması söylenir (e-posta uygulaması açılmaz).
   - `GMAIL_USER` = `snoresis.app@gmail.com`, `GMAIL_APP_PASSWORD` = Google hesabı › Güvenlik › 2 Adımlı Doğrulama › Uygulama şifreleri ile oluşturulan 16 haneli şifre (normal Gmail şifresi değil).
-  - `VITE_TURNSTILE_SITE_KEY` (herkese açık) ve `TURNSTILE_SECRET_KEY` (gizli): Cloudflare panosu › Turnstile › Add widget, alan adı `snoresis-web.vercel.app`. `npm run dev`'de Cloudflare'in test anahtarı otomatik kullanılır.
+  - `VITE_TURNSTILE_SITE_KEY` (herkese açık) ve `TURNSTILE_SECRET_KEY` (gizli): Cloudflare panosu › Turnstile › Add widget, alan adları `snoresis.vercel.app` ve `snoresis-web.vercel.app`. `npm run dev`'de Cloudflare'in test anahtarı otomatik kullanılır.
 - **Gizlilik politikası:** Google Play, sitedeki politikanın uygulamadakiyle aynı olmasını bekler. Uygulamada `unified_consent_document.dart` veya `privacy_policy_sheet.dart` değişirse `src/data/privacy.ts`'i aynı anda güncelleyin. Health Connect veri türleri `AndroidManifest.xml`'deki izinlerle aynı olmalıdır.
 - **Doğruluk iddiası:** pilotta referans oksimetreyle karşılaştırma tamamlanmadan sitede doğruluk yüzdesi yayımlamayın.
 - Vercel ortam değişkenleri: formlar için yukarıdaki dört değişken; `/hesap-silme` için `SUPABASE_URL`, `SUPABASE_ANON_KEY`.

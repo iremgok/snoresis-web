@@ -138,16 +138,16 @@ const AboutVisual = () => (
 
     {/* cam veri kartları */}
     <div className="absolute top-5 left-5 rounded-2xl border border-white/80 bg-white/65 px-3.5 py-2.5 shadow-soft backdrop-blur-md">
-      <p className="text-[0.62rem] font-semibold tracking-wide text-slate-500 uppercase">SpO₂ ort.</p>
-      <p className="font-display text-lg leading-tight font-bold text-ink tabular-nums">%96</p>
+      <p className="text-[0.7rem] font-semibold tracking-wide text-slate-500 uppercase">SpO₂ ort.</p>
+      <div className="font-display text-lg leading-tight font-bold text-ink tabular-nums">%96</div>
     </div>
     <div className="absolute top-5 right-5 rounded-2xl border border-white/80 bg-white/65 px-3.5 py-2.5 text-right shadow-soft backdrop-blur-md">
-      <p className="text-[0.62rem] font-semibold tracking-wide text-slate-500 uppercase">Nabız</p>
-      <p className="font-display text-lg leading-tight font-bold text-ink tabular-nums">
-        58 <span className="text-xs font-semibold text-slate-400">bpm</span>
-      </p>
+      <p className="text-[0.7rem] font-semibold tracking-wide text-slate-500 uppercase">Nabız</p>
+      <div className="font-display text-lg leading-tight font-bold text-ink tabular-nums">
+        58 <span className="text-xs font-semibold text-slate-500">bpm</span>
+      </div>
     </div>
-    <div className="absolute inset-x-5 bottom-5 flex items-center justify-between text-[0.62rem] font-semibold tracking-wide text-slate-500 uppercase">
+    <div className="absolute inset-x-5 bottom-5 flex items-center justify-between text-[0.7rem] font-semibold tracking-wide text-slate-500 uppercase">
       <span className="flex items-center gap-1.5">
         <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> AI nabız analizi
       </span>
@@ -162,10 +162,10 @@ export const AboutSection = () => (
       <AboutVisual />
 
       <div>
-        <p className="section-label">
+        <div className="section-label">
           <span className="h-0.5 w-10 rounded-full bg-brand" />
           Hakkımızda
-        </p>
+        </div>
         <h2 className="section-title-compact text-ink">
           Uyku Sağlığı İçin Bir <span className="text-brand">Araştırma</span> Projesi
         </h2>

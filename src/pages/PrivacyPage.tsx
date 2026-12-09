@@ -28,7 +28,7 @@ const HealthConnectTable = () => (
             </span>
           </div>
           <p className="mt-1 text-[0.82rem] text-slate-600">{t.purpose}</p>
-          <code className="mt-1.5 block font-mono text-[0.7rem] break-all text-slate-400">{t.permission}</code>
+          <code className="mt-1.5 block font-mono text-[0.7rem] break-all text-slate-500">{t.permission}</code>
         </li>
       ))}
     </ul>
@@ -58,7 +58,7 @@ const PrivacyPage = () => {
       </aside>
 
       <nav aria-label="İçindekiler" className="mb-10 rounded-2xl border border-line bg-white p-4 sm:p-5">
-        <p className="mb-2.5 text-xs font-semibold tracking-widest text-slate-400 uppercase">İçindekiler</p>
+        <p className="mb-2.5 text-xs font-semibold tracking-widest text-slate-500 uppercase">İçindekiler</p>
         <ol className="grid gap-x-6 gap-y-1.5 text-sm sm:grid-cols-2">
           {PRIVACY_SECTIONS.map((s) => (
             <li key={s.id}>

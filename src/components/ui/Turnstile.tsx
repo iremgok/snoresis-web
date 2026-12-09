@@ -62,6 +62,16 @@ export const Turnstile = ({ onToken, error }: Props) => {
     if (!visible || !TURNSTILE_SITE_KEY || !box.current) return;
     let id: string | undefined;
     let cancelled = false;
+    // Turnstile token'ı etiketsiz gizli bir alana yazar; ekran okuyucular ve erişilebilirlik
+    // denetimleri için etiketlenir ve sekme sırasından çıkarılır.
+    const label = () =>
+      box.current?.querySelectorAll<HTMLElement>('input[name="cf-turnstile-response"], textarea').forEach((f) => {
+        f.setAttribute('aria-label', 'Güvenlik doğrulaması yanıtı');
+        f.setAttribute('aria-hidden', 'true');
+        f.tabIndex = -1;
+      });
+    const mo = new MutationObserver(label);
+    mo.observe(box.current, { childList: true, subtree: true });
     loadScript()
       .then((api) => {
         if (cancelled || !box.current) return;
@@ -78,6 +88,7 @@ export const Turnstile = ({ onToken, error }: Props) => {
       .catch(() => !cancelled && setFailed(true));
     return () => {
       cancelled = true;
+      mo.disconnect();
       if (id) window.turnstile?.remove(id);
     };
   }, [visible]);

@@ -49,7 +49,7 @@ const HeroVisual = () => (
     <div className="absolute top-0 right-0 w-[68%] rounded-2xl border border-white/15 bg-white/[0.07] p-3.5 backdrop-blur-md sm:w-[50%]">
       <div className="mb-2 flex items-center justify-between text-[0.7rem] font-semibold tracking-wider text-white/60 uppercase">
         <span>Uyku evreleri</span>
-        <span className="hidden tracking-normal text-white/45 normal-case tabular-nums sm:inline">23:40 – 06:52</span>
+        <span className="hidden tracking-normal text-white/65 normal-case tabular-nums sm:inline">23:40 – 06:52</span>
       </div>
       <Hypnogram className="h-12 w-full" showLegend />
     </div>

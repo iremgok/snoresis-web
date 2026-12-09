@@ -10,7 +10,7 @@ const ColorChips = ({ value, onChange }: { value: ColorOption; onChange: (c: Col
   <fieldset>
     <legend className="mb-2.5 text-xs font-semibold text-slate-500">
       Renk kartelası: <span className="text-ink">{value.name}</span>
-      {value.name === COLORS[0].name && <span className="text-slate-400"> (prototip)</span>}
+      {value.name === COLORS[0].name && <span className="text-slate-500"> (prototip)</span>}
     </legend>
     <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Cihaz rengi">
       {COLORS.map((c) => {
@@ -73,10 +73,10 @@ export const DeviceSection = () => {
     <section id="cihaz" className="relative bg-mist py-24 md:py-32">
       <div className="container-x">
         <div className="mb-14 max-w-xl">
-          <p className="section-label">
+          <div className="section-label">
             <span className="h-0.5 w-10 rounded-full bg-brand" />
             Cihaz
-          </p>
+          </div>
           <h2 className="section-title-compact text-ink">Tek cihaz, iki parça</h2>
           <p className="text-body mt-4 text-slate-600">
             Parmak modülü ölçer, bilek ünitesi işler ve telefonunuza iletir. Hepsi tek bir cihaz: ayrı aksesuar, şarj

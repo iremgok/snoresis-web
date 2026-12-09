@@ -28,7 +28,7 @@ export const Logo = ({ light = false }: { light?: boolean }) => (
     <Emblem className="h-8 w-8 sm:h-9 sm:w-9" />
     <span className={`font-display text-lg font-bold sm:text-xl tracking-tight ${light ? 'text-white' : 'text-ink'}`}>
       Snoresis
-      <span className="ml-1 align-super text-[0.6rem] font-semibold tracking-widest text-brand">AI</span>
+      <span className={`ml-1 align-super text-[0.7rem] font-semibold tracking-widest ${light ? 'text-indigo-300' : 'text-brand'}`}>AI</span>
     </span>
   </span>
 );

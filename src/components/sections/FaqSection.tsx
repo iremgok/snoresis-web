@@ -33,7 +33,7 @@ export const FaqSection = () => {
             >
               <MessagesSquare size={16} /> Sorunuz mu var?
             </a>
-            <a href={`mailto:${SITE.email}`} className="btn-ghost">
+            <a href={`mailto:${SITE.email}?subject=${encodeURIComponent('Snoresis hakkında soru')}`} className="btn-ghost">
               <Mail size={16} /> {SITE.email}
             </a>
           </div>
@@ -53,7 +53,7 @@ export const FaqSection = () => {
                     aria-controls={panelId}
                     className="group flex w-full cursor-pointer items-start gap-4 py-5 text-left sm:gap-5 sm:py-6"
                   >
-                    <span className="mt-0.5 w-6 shrink-0 font-display text-sm font-semibold text-slate-400 tabular-nums">
+                    <span className="mt-0.5 w-6 shrink-0 font-display text-sm font-semibold text-slate-500 tabular-nums">
                       {String(i + 1).padStart(2, '0')}
                     </span>
                     <span

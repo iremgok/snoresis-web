@@ -1,0 +1,17 @@
+# Snoresis
+
+> Snoresis, İzmir Bakırçay Üniversitesi Bilgisayar Mühendisliği bünyesinde yürütülen TÜBİTAK 2209-A destekli bir araştırma projesidir. Parmak modülü ve bilek ünitesinden oluşan giyilebilir prototip, gece boyunca SpO₂ ve nabzı izleyerek olası nefes duraksamalarını işaretler; Android uygulaması gece özetini ve sabah raporunu gösterir. Proje kapalı pilot aşamasındadır: cihaz satılmaz, fiyatı belirlenmemiştir ve tıbbi teşhis amacı taşımaz.
+
+Etik kurul onaylı pilot çalışmaya yalnızca 18 yaşını doldurmuş gönüllüler, gönüllü onam formunu imzalayarak katılabilir. İletişim: snoresis.app@gmail.com
+
+## Sayfalar
+
+- [Ana sayfa](https://snoresis.vercel.app/): Proje, cihaz, özellikler, mobil uygulama, pilot çalışma, SSS ve iletişim
+- [Pilot çalışma](https://snoresis.vercel.app/#pilot): Katılım koşulları, süreç ve başvuru formu
+- [Sıkça sorulan sorular](https://snoresis.vercel.app/#sss): Cihazın kullanımı, doğruluk, satış durumu ve veri güvenliği
+- [Gizlilik Politikası](https://snoresis.vercel.app/gizlilik): Mobil uygulama ve web sitesi için KVKK kapsamındaki gizlilik politikası
+- [Hesap silme](https://snoresis.vercel.app/hesap-silme): Uygulama hesabını ve verileri web üzerinden silme
+
+## İletişim
+
+- [E-posta](mailto:snoresis.app@gmail.com): snoresis.app@gmail.com
