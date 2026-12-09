@@ -76,6 +76,9 @@ export const Footer = () => {
           <p className={heading}>İletişim</p>
           <ul className="space-y-1.5 text-sm sm:space-y-2.5">
             <li>
+              <span className="text-white/45">Sorumlu:</span> {PROJECT.dataControllerName}
+            </li>
+            <li>
               <a href={`mailto:${SITE.email}`} className={`${link} break-all`}>
                 {SITE.email}
               </a>

@@ -136,7 +136,7 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
     heading: '11. Web Sitesi',
     paragraphs: [
       'Web sitesindeki iletişim, “Haberdar Ol” ve pilot başvuru formlarına yazdığınız ad, e-posta ve mesaj yalnızca size yanıt vermek, gelişmeleri bildirmek ve başvurunuzu değerlendirmek için kullanılır; ayrıntılar KVKK Aydınlatma Metni’ndedir. Sitede satış, sipariş veya ödeme yoktur.',
-      'Site analitik, reklam veya pazarlama çerezi kullanmaz; tarayıcınızda yalnızca çerez bilgilendirmesini gördüğünüz bilgisi saklanır.',
+      'Site analitik, reklam veya pazarlama çerezi kullanmaz; tarayıcınızda yalnızca çerez bilgilendirmesini gördüğünüz bilgisi saklanır. Yazı tipleri sitenin kendi sunucusundan yüklenir; üçüncü taraf hizmetlere bağlantı kurulmaz.',
     ],
   },
   {

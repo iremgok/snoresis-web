@@ -1,16 +1,7 @@
-import { BellRing } from 'lucide-react';
+import { BellRing, Smartphone } from 'lucide-react';
 import { scrollToSection } from '../../lib/format';
 import { PhoneMockup } from '../ui/PhoneMockup';
 import { SoundwaveMesh } from '../ui/SoundwaveMesh';
-
-const PlayGlyph = () => (
-  <svg viewBox="0 0 24 24" className="h-6 w-6 opacity-70" aria-hidden="true">
-    <path d="M4.2 2.6 13.5 12l-9.3 9.4c-.3-.2-.5-.6-.5-1.1V3.7c0-.5.2-.9.5-1.1Z" fill="#00d7fe" />
-    <path d="m16.6 8.9-3.1 3.1-9.3-9.4c.3-.2.8-.2 1.3.1l11.1 6.2Z" fill="#00f076" />
-    <path d="m16.6 15.1-11.1 6.2c-.5.3-1 .3-1.3.1l9.3-9.4 3.1 3.1Z" fill="#ff3a44" />
-    <path d="m20.3 13.2-3.7 1.9-3.1-3.1 3.1-3.1 3.7 2c1 .6 1 1.8 0 2.3Z" fill="#ffd500" />
-  </svg>
-);
 
 export const AppDownloadSection = () => (
   <section id="uygulama" className="py-12 sm:py-24 md:py-32" aria-labelledby="app-title">
@@ -32,7 +23,7 @@ export const AppDownloadSection = () => (
               className="inline-flex items-center gap-3 rounded-2xl border border-white/15 bg-black/60 px-5 py-2.5 text-white"
               aria-label="Yakında Android'de"
             >
-              <PlayGlyph />
+              <Smartphone size={22} className="text-emerald-300" aria-hidden="true" />
               <span className="text-left leading-tight">
                 <span className="block text-[0.68rem] text-white/60">Yakında</span>
                 <span className="block font-display text-base font-semibold">Android’de</span>

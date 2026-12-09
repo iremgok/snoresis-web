@@ -45,7 +45,9 @@ export const POLICIES: Record<PolicyKey, Policy> = {
       {
         heading: '4. Aktarım',
         paragraphs: [
-          'Mesajlar e-posta yoluyla iletildiği için e-posta hizmet sağlayıcısının (Google, Gmail) sunucularında, yurt dışında saklanabilir; bu aktarım KVKK m.9 kapsamında formu göndermenizle verdiğiniz açık rızaya dayanır. Veriler başka hiçbir üçüncü kişiyle paylaşılmaz.',
+          'Formlar e-posta yoluyla iletilir. Proje e-posta hesabı Google (Gmail) tarafından sağlandığı için mesajınız Google’ın yurt dışında bulunabilecek sunucularında saklanır. Bu aktarım, KVKK m.9/6 uyarınca sizin talebiniz üzerine (sorunuza yanıt verilmesi, başvurunuzun değerlendirilmesi) arızi olarak ve yalnızca bu amaçla gerçekleşir. Formu kullanmak isteğe bağlıdır.',
+          'Web sitesi Vercel altyapısında barındırılır; sayfanın size iletilebilmesi için IP adresiniz ve tarayıcı bilginiz, güvenlik ve hata giderme amacıyla sınırlı süre tutulan sunucu kayıtlarında işlenebilir.',
+          'Veriler bunların dışında hiçbir üçüncü kişiyle paylaşılmaz.',
         ],
       },
       {
@@ -121,14 +123,14 @@ export const POLICIES: Record<PolicyKey, Policy> = {
     blocks: [
       {
         paragraphs: [
-          'Bu site analitik, reklam, pazarlama veya üçüncü taraf takip çerezi kullanmaz.',
+          'Bu site analitik, reklam, pazarlama veya üçüncü taraf takip çerezi kullanmaz. İleride böyle bir araç eklenirse yalnızca onayınızla çalışacak ve onay ekranında “Reddet” seçeneği “Kabul Et” kadar görünür olacaktır.',
           'Tarayıcınızın yerel depolamasında yalnızca çerez bilgilendirmesini gördüğünüz bilgisi saklanır; bu, bildirimin her ziyarette yeniden çıkmaması için gereklidir ve kişisel veri içermez.',
         ],
       },
       {
         heading: 'Yazı Tipleri',
         paragraphs: [
-          'Sayfadaki yazı tipleri Google Fonts üzerinden yüklenir. Bu sırada tarayıcınız Google sunucularına bağlanır ve IP adresiniz Google’a iletilir; bu bağlantı çerez bırakmaz.',
+          'Sayfadaki yazı tipleri sitenin kendi sunucusundan yüklenir; Google Fonts gibi üçüncü taraf hizmetlere bağlantı kurulmaz ve IP adresiniz bu amaçla başkasına iletilmez.',
         ],
       },
       {
