@@ -12,10 +12,10 @@ import { PROJECT } from './site';
 // Uygulamada metin değişirse burayı da aynı anda güncelleyin. Health Connect veri türleri,
 // uygulamanın AndroidManifest.xml'indeki izinlerle birebir aynı tutulmalıdır.
 
-export const PRIVACY_UPDATED = '2026-12-09';
+export const PRIVACY_UPDATED = '2026-12-18';
 
 /** Uygulamadaki aydınlatma metni sürümleri (HealthDataConsent.displayVersion). */
-export const CONSENT_VERSIONS = 'Pilot sürümü 1.0.0 · Bulut sürümü 1.0.1';
+export const CONSENT_VERSIONS = 'Pilot sürümü 1.1.0 · Bulut sürümü 1.1.1';
 
 /** Uygulamadaki "Yasal Uyarı: Tıbbi Cihaz Değildir" metni (UnifiedConsentDocument.medicalDeviceNotice). */
 export const MEDICAL_DEVICE_NOTICE =
@@ -26,7 +26,8 @@ export const HEALTH_CONNECT_TYPES: { type: string; permission: string; purpose: 
   {
     type: 'Oksijen satürasyonu (SpO₂)',
     permission: 'android.permission.health.READ_OXYGEN_SATURATION',
-    purpose: 'Gece boyunca kandaki oksijen düşüşlerini (desatürasyon) tespit etmek ve uyku raporunda göstermek.',
+    purpose:
+      'Gece boyunca kandaki oksijen düşüşlerini (desatürasyon) tespit etmek, uyku raporunda göstermek ve son 7 günün SpO₂ özetini hazırlamak.',
   },
   {
     type: 'Kalp atış hızı (nabız)',
@@ -38,6 +39,12 @@ export const HEALTH_CONNECT_TYPES: { type: string; permission: string; purpose: 
     permission: 'android.permission.health.READ_SLEEP',
     purpose:
       'Uyku süresini ve evrelerini, ölçümleri doğru gece ile eşleştirmek ve uyku kalitesi skorunu hesaplamak için kullanmak.',
+  },
+  {
+    type: 'Arka planda okuma (isteğe bağlı)',
+    permission: 'android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND',
+    purpose:
+      'Yukarıdaki verileri uygulama ekranda değilken de okuyarak uyku raporunu güncel tutmak. İzin vermezseniz okuma yalnızca uygulama açıkken yapılır.',
   },
 ];
 
@@ -118,9 +125,10 @@ export const PRIVACY_SECTIONS: PrivacySection[] = [
     heading: '9. Health Connect Verileri',
     paragraphs: [
       'Android’de, izin vermeniz hâlinde Snoresis, Google Health Connect’ten aşağıdaki veri türlerini yalnızca OKUR. Uygulama Health Connect’e veri yazmaz, silmez veya değiştirmez. Her veri türü için izin ayrı ayrı istenir; vermediğiniz izinler olmadan da uygulamanın diğer özellikleri çalışır.',
+      'Samsung Health gibi uygulamaların Health Connect’e yazdığı uyku oturumları / evreleri, SpO2 ölçümleri ve uyku sırasındaki nabız okunur (en fazla son 30 gün). Health Connect’in “arka planda erişim” iznini de verirseniz aynı veriler, uygulama ekranda değilken de okunur; bu izin isteğe bağlıdır, vermezseniz okuma yalnızca uygulama açıkken yapılır.',
       'Health Connect’ten alınan veriler yalnızca size uyku apnesi risk analizi ve kişisel uyku raporu sunmak için kullanılır. Bu veriler reklam, pazarlama, kredi değerlendirmesi veya veri madenciliği amacıyla kullanılmaz, satılmaz ve veri aracılarıyla paylaşılmaz.',
       'Snoresis’in Health Connect’ten aldığı bilgileri kullanımı ve başka uygulamalara aktarımı, Sınırlı Kullanım (Limited Use) şartları dâhil olmak üzere Health Connect İzinleri politikasına uygundur.',
-      'İzinleri istediğiniz zaman Android Ayarlar > Health Connect > Uygulama izinleri > Snoresis yolundan veya uygulamada Hesabım > Gizlilik ve KVKK İzinleri bölümünden geri alabilirsiniz. İzin geri alındığında yeni veri okunmaz.',
+      'İzinleri istediğiniz zaman Android Ayarlar > Health Connect > Uygulama izinleri > Snoresis yolundan veya uygulamada Hesabım > Gizlilik ve KVKK İzinleri bölümünden geri alabilirsiniz. İzin geri alındığında yeni veri okunmaz; daha önce oluşturulmuş gece kayıtları siz silene kadar “Saklama Yeri ve Süresi” bölümündeki kurallara göre kalır.',
     ],
   },
   {
