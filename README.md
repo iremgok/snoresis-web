@@ -1,6 +1,6 @@
 # Snoresis — Web
 
-Snoresis araştırma projesinin tanıtım sitesi: İzmir Bakırçay Üniversitesi Bilgisayar Mühendisliği — TÜBİTAK 2209-A Araştırma Projesi. Vite + React 19 + TypeScript + Tailwind CSS v4.
+Snoresis araştırma projesinin tanıtım sitesi: İzmir Bakırçay Üniversitesi Bilgisayar Mühendisliği — Araştırma Projesi. Vite + React 19 + TypeScript + Tailwind CSS v4.
 
 Snoresis bir araştırma prototipi ve kapalı pilottur: sitede **satış, sepet, fiyat, sipariş veya ödeme yoktur**. Cihaz SpO₂ ölçüp olası apneleri işaretlediği için tıbbi cihaz mevzuatı kapsamındaki izinler (CE, TİTCK / ÜTS) alınmadan satışa açılmamalıdır.
 

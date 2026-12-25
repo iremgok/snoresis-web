@@ -5,7 +5,7 @@ export const FAQ: FaqItem[] = [
     id: 'nedir',
     question: 'Snoresis nedir ve ne işe yarar?',
     answer: [
-      'Snoresis, İzmir Bakırçay Üniversitesi Bilgisayar Mühendisliği’nde TÜBİTAK 2209-A kapsamında geliştirilen bir araştırma prototipidir. Tek bir cihaz (parmak modülü + bilek ünitesi) ve bir Android uygulamasından oluşur.',
+      'Snoresis, İzmir Bakırçay Üniversitesi Bilgisayar Mühendisliği’nde geliştirilen bir araştırma prototipidir. Tek bir cihaz (parmak modülü + bilek ünitesi) ve bir Android uygulamasından oluşur.',
       'Cihaz gece boyunca SpO₂ ve nabzı ölçer; uygulama olası nefes duraksamalarını işaretler ve sabah okunabilir bir uyku raporu sunar.',
     ],
   },

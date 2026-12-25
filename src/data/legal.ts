@@ -74,7 +74,7 @@ export const POLICIES: Record<PolicyKey, Policy> = {
       {
         heading: '1. Kapsam',
         paragraphs: [
-          `Bu koşullar Snoresis web sitesinin ve Snoresis mobil uygulamasının kullanımına ilişkindir. Snoresis, ${PROJECT.affiliation} kapsamında yürütülen bir araştırma projesidir; ticari bir ürün veya şirket değildir.`,
+          `Bu koşullar Snoresis web sitesinin ve Snoresis mobil uygulamasının kullanımına ilişkindir. Snoresis, İzmir Bakırçay Üniversitesi Bilgisayar Mühendisliği’nde yürütülen bir araştırma projesidir; ticari bir ürün veya şirket değildir.`,
         ],
       },
       {

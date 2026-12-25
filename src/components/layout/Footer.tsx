@@ -35,7 +35,7 @@ export const Footer = () => {
             Horlama ve uyku apnesi ön taraması için geliştirilen bir araştırma prototipi. İzmir'de geliştirildi.
           </p>
           <span className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white/80 sm:mt-6">
-            <FlaskConical size={13} strokeWidth={2.4} /> TÜBİTAK 2209-A · Kapalı pilot
+            <FlaskConical size={13} strokeWidth={2.4} /> Araştırma projesi · Kapalı pilot
           </span>
         </div>
         <nav aria-label="Alt menü">

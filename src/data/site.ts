@@ -10,11 +10,11 @@ export const SITE = {
 /** Projeyi ve veri sorumlusunu tanıtan bilgiler (mobil uygulamadaki AppConstants ile aynı). */
 export const PROJECT = {
   /** Kısa kurum satırı: alt bilgi ve yasal metinlerde kullanılır. */
-  affiliation: 'İzmir Bakırçay Üniversitesi Bilgisayar Mühendisliği — TÜBİTAK 2209-A Araştırma Projesi',
+  affiliation: 'İzmir Bakırçay Üniversitesi Bilgisayar Mühendisliği — Araştırma Projesi',
   /** KVKK veri sorumlusu: araştırma projesinin yürütücüsü (gerçek kişi). */
   dataControllerName: 'İrem Gök',
   dataControllerAffiliation:
-    'İzmir Bakırçay Üniversitesi, Bilgisayar Mühendisliği Bölümü — TÜBİTAK 2209-A araştırma projesi',
+    'İzmir Bakırçay Üniversitesi, Bilgisayar Mühendisliği Bölümü — araştırma projesi',
   email: SITE.email,
   /**
    * Etik kurul durumu. İstenirse karar tarihi ve sayısı eklenebilir

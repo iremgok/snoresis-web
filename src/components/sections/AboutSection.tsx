@@ -2,7 +2,7 @@ import { Brain, Cpu, FlaskConical } from 'lucide-react';
 import { SoundwaveMesh } from '../ui/SoundwaveMesh';
 
 const PILLARS = [
-  { icon: FlaskConical, title: 'Araştırma', text: 'TÜBİTAK 2209-A destekli proje' },
+  { icon: FlaskConical, title: 'Araştırma', text: 'Üniversite araştırma projesi' },
   { icon: Cpu, title: 'Mühendislik', text: 'Cihaz, gömülü yazılım ve uygulama' },
   { icon: Brain, title: 'Yapay zeka', text: 'Olası apne ve horlama örüntü analizi' },
 ];
@@ -171,7 +171,7 @@ export const AboutSection = () => (
         </h2>
         <div className="text-body mt-7 space-y-4 text-[1.05rem] leading-relaxed text-slate-600">
           <p>
-            Snoresis, İzmir Bakırçay Üniversitesi Bilgisayar Mühendisliği’nde TÜBİTAK 2209-A kapsamında yürütülen bir
+            Snoresis, İzmir Bakırçay Üniversitesi Bilgisayar Mühendisliği’nde yürütülen bir
             araştırma projesidir. Amacımız, horlama ve uyku apnesi riskinin evde, kolayca ön taramasına yardımcı olacak
             bir cihaz ve mobil uygulama geliştirmek.
           </p>

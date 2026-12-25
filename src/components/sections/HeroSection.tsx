@@ -114,7 +114,7 @@ export const HeroSection = () => (
       <div className="max-w-xl">
         <span className="eyebrow mb-5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[0.65rem] tracking-[0.14em] text-indigo-200 sm:mb-6 sm:text-xs sm:tracking-[0.18em]">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
-          TÜBİTAK 2209-A araştırma projesi
+          Üniversite araştırma projesi
         </span>
         {/* Mobilde ekran genişliğiyle orantılı (≈32–42px); sm ve üzeri masaüstü ölçüleri korunur */}
         <h1 className="text-[clamp(2rem,7.3vw,2.6rem)] leading-[1.05] font-bold sm:text-6xl sm:leading-[1.02] lg:text-[4.2rem]">
