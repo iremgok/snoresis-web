@@ -1,5 +1,6 @@
 import { ArrowRight, HeartPulse, Wind } from 'lucide-react';
 import { scrollToSection } from '../../lib/format';
+import { DeviceArt } from '../ui/DeviceArt';
 import { Hypnogram } from '../ui/Hypnogram';
 import { SoundwaveMesh } from '../ui/SoundwaveMesh';
 
@@ -22,31 +23,11 @@ const HeroVisual = () => (
     <div className="absolute inset-[11%] rounded-full border border-white/10" />
     <div className="absolute inset-[22%] animate-breathe rounded-full bg-gradient-to-br from-brand/50 via-violet/30 to-transparent blur-2xl blob" />
 
-    <svg viewBox="0 0 400 400" className="absolute inset-0 h-full w-full" aria-hidden="true">
-      <defs>
-        <linearGradient id="hero-ring" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#ffffff" />
-          <stop offset="0.5" stopColor="#b9c8e6" />
-          <stop offset="1" stopColor="#4a5e86" />
-        </linearGradient>
-        <radialGradient id="hero-glow">
-          <stop offset="0" stopColor="#4d8dff" stopOpacity="0.9" />
-          <stop offset="1" stopColor="#4d8dff" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-
-      {/* yüzük */}
-      <circle cx="200" cy="215" r="110" fill="url(#hero-glow)" opacity="0.35" />
-      <ellipse cx="200" cy="222" rx="78" ry="80" fill="none" stroke="#1d3563" strokeWidth="26" />
-      <ellipse cx="200" cy="214" rx="78" ry="80" fill="none" stroke="url(#hero-ring)" strokeWidth="24" />
-      <path d="M140 170 A78 80 0 0 1 214 134.5" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" opacity="0.8" />
-      <rect x="182" y="284" width="36" height="11" rx="5.5" fill="#22324f" />
-      <circle cx="192" cy="289.5" r="2.5" fill="#ff4d6d" />
-      <circle cx="208" cy="289.5" r="2.5" fill="#4dd6ff" />
-    </svg>
+    {/* cihaz: koyu zeminde seçilsin diye açık renkte */}
+    <DeviceArt color="#E6EAF3" onDark className="absolute top-[19%] left-[1%] w-[76%]" />
 
     {/* uyku evreleri kartı */}
-    <div className="absolute top-0 right-0 w-[68%] rounded-2xl border border-white/15 bg-white/[0.07] p-3.5 backdrop-blur-md sm:w-[50%]">
+    <div className="absolute top-0 right-0 w-[62%] rounded-2xl border border-white/15 bg-white/[0.07] p-3.5 backdrop-blur-md sm:w-[50%]">
       <div className="mb-2 flex items-center justify-between text-[0.7rem] font-semibold tracking-wider text-white/60 uppercase">
         <span>Uyku evreleri</span>
         <span className="hidden tracking-normal text-white/65 normal-case tabular-nums sm:inline">23:40 – 06:52</span>
@@ -55,7 +36,7 @@ const HeroVisual = () => (
     </div>
 
     {/* nefes kartı */}
-    <div className="absolute right-0 bottom-[6%] left-[8%] rounded-2xl border border-white/15 bg-white/[0.07] p-4 backdrop-blur-md sm:left-[18%]">
+    <div className="absolute right-0 bottom-0 left-[8%] rounded-2xl border border-white/15 bg-white/[0.07] p-4 backdrop-blur-md sm:left-[18%]">
       <div className="mb-1 flex items-center justify-between text-[0.7rem] font-semibold tracking-wider text-white/60 uppercase">
         <span className="flex items-center gap-1.5">
           <Wind size={13} /> Nefes ritmi
@@ -78,7 +59,7 @@ const HeroVisual = () => (
     </div>
 
     {/* metrik çipleri */}
-    <div className="absolute top-[28%] left-0 flex items-center gap-2.5 rounded-2xl border border-white/15 bg-white/[0.08] py-2.5 pr-4 pl-2.5 text-white backdrop-blur-md">
+    <div className="absolute top-[2%] left-0 flex items-center gap-2.5 rounded-2xl border border-white/15 bg-white/[0.08] py-2.5 pr-4 pl-2.5 text-white backdrop-blur-md">
       <span className="grid h-8 w-8 place-items-center rounded-xl bg-indigo-400/20 font-display text-[0.65rem] font-bold text-indigo-200">
         O₂
       </span>
@@ -87,7 +68,7 @@ const HeroVisual = () => (
         <span className="font-display text-lg font-semibold tabular-nums">%97</span>
       </span>
     </div>
-    <div className="absolute top-[44%] right-0 flex items-center gap-2.5 rounded-2xl border border-white/15 bg-white/[0.08] py-2.5 pr-4 pl-2.5 text-white backdrop-blur-md">
+    <div className="absolute top-[37%] right-0 flex items-center gap-2.5 rounded-2xl border border-white/15 bg-white/[0.08] py-2.5 pr-4 pl-2.5 text-white backdrop-blur-md">
       <span className="grid h-8 w-8 place-items-center rounded-xl bg-rose-400/20 text-rose-200">
         <HeartPulse size={16} />
       </span>

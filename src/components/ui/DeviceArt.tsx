@@ -1,85 +1,122 @@
-import { useId } from 'react';
+import { useId, type SVGProps } from 'react';
 import { isLight, shade } from '../../lib/color';
+import {
+  body,
+  BODY_H,
+  cable,
+  CABLE_START,
+  finger,
+  FINGER_AT,
+  FINGER_H,
+  fingerNotch,
+  fingerStrap,
+  GROUND,
+  planeMatrix,
+  project,
+  strap,
+  type Facet,
+} from '../../lib/deviceGeometry';
 
-interface Props {
-  /** Kayış ve parmak modülü kabuğunun rengi */
+interface Props extends Pick<SVGProps<SVGSVGElement>, 'x' | 'y' | 'width' | 'height'> {
+  /** Kasa, kayış ve parmak modülünün rengi */
   color: string;
   className?: string;
+  /** Koyu zeminde yer gölgesi yerine hafif ışık kullanılır */
+  onDark?: boolean;
 }
 
-// Snoresis cihazı: bilek ünitesi (kayış + sensör/işlemci modülü) ve kabloyla bağlı parmak modülü.
-// Seçilen renge göre yeniden boyanır; elektronik modüller her renkte koyu kalır.
-export const DeviceArt = ({ color, className = '' }: Props) => {
+const Facets = ({ list, color, bias = 0 }: { list: Facet[]; color: string; bias?: number }) =>
+  list.map(({ d, tone }) => {
+    const fill = shade(color, Math.max(-0.85, Math.min(0.85, tone + bias)));
+    // Aynı renkte ince kontur, komşu yüzeyler arasındaki kılcal boşlukları kapatır
+    return <path key={d} d={d} fill={fill} stroke={fill} strokeWidth="0.5" strokeLinejoin="round" />;
+  });
+
+// Snoresis cihazı: kayışlı bilek ünitesi ve kabloyla bağlı parmak modülü (ekransız, gerçek kasanın oranlarında).
+export const DeviceArt = ({ color, className = '', onDark = false, ...frame }: Props) => {
   const uid = useId().replace(/:/g, '');
-  const light = shade(color, 0.45);
-  const dark = shade(color, -0.45);
-  const edge = isLight(color) ? 'rgba(11,21,38,0.16)' : 'rgba(255,255,255,0.1)';
+  const light = isLight(color);
+  const ink = light ? '#1b2232' : '#ffffff';
+  const cableTone = onDark ? '#8f9ab5' : '#262b38';
+  const gland = project(CABLE_START);
 
   return (
-    <svg viewBox="0 0 260 200" className={className} role="img" aria-label="Snoresis cihazı: bilek ünitesi ve parmak modülü">
+    <svg
+      viewBox="0 0 260 200"
+      className={className}
+      role="img"
+      aria-label="Snoresis cihazı: kayışlı bilek ünitesi ve kabloyla bağlı parmak modülü"
+      {...frame}
+    >
       <defs>
-        <linearGradient id={`b${uid}`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor={light} />
-          <stop offset="0.45" stopColor={color} />
-          <stop offset="1" stopColor={dark} />
+        <linearGradient id={`t${uid}`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor={shade(color, 0.34)} />
+          <stop offset="0.5" stopColor={shade(color, 0.12)} />
+          <stop offset="1" stopColor={shade(color, light ? -0.06 : 0.02)} />
         </linearGradient>
         <radialGradient id={`s${uid}`}>
-          <stop offset="0" stopColor="#0b1526" stopOpacity="0.28" />
-          <stop offset="1" stopColor="#0b1526" stopOpacity="0" />
+          <stop offset="0" stopColor={onDark ? '#050a18' : '#0b1526'} stopOpacity={onDark ? 0.7 : 0.3} />
+          <stop offset="1" stopColor={onDark ? '#050a18' : '#0b1526'} stopOpacity="0" />
         </radialGradient>
         <radialGradient id={`l${uid}`}>
-          <stop offset="0" stopColor="#ff4d6d" stopOpacity="0.9" />
-          <stop offset="1" stopColor="#ff4d6d" stopOpacity="0" />
+          <stop offset="0" stopColor="#ff5a72" />
+          <stop offset="0.35" stopColor="#ff3355" stopOpacity="0.75" />
+          <stop offset="1" stopColor="#ff3355" stopOpacity="0" />
         </radialGradient>
       </defs>
 
-      <ellipse cx="130" cy="182" rx="112" ry="8" fill={`url(#s${uid})`} />
+      <ellipse cx={GROUND.body[0]} cy={GROUND.body[1] + 2} rx="58" ry="17" fill={`url(#s${uid})`} />
+      <ellipse cx={GROUND.finger[0]} cy={GROUND.finger[1] + 2} rx="46" ry="17" fill={`url(#s${uid})`} />
 
-      {/* bilek ünitesi: kayış */}
-      <g>
-        <ellipse cx="88" cy="106" rx="62" ry="40" fill="none" stroke={dark} strokeWidth="19" />
-        <ellipse cx="88" cy="100" rx="62" ry="40" fill="none" stroke={`url(#b${uid})`} strokeWidth="17" />
-        <ellipse cx="88" cy="100" rx="70.5" ry="48.5" fill="none" stroke={edge} strokeWidth="1" />
-        <path d="M38 78 A62 40 0 0 1 98 60.4" fill="none" stroke="#fff" strokeOpacity="0.45" strokeWidth="3.2" strokeLinecap="round" />
+      {/* bilek ünitesi: kayış ve kasa */}
+      <Facets list={strap.inside} color={color} />
+      <Facets list={strap.outside} color={color} bias={-0.06} />
+      <Facets list={strap.edge} color={color} />
+      <Facets list={body.facets} color={color} />
+      <path d={body.top} fill={`url(#t${uid})`} />
+      <g transform={planeMatrix(BODY_H)}>
+        <rect x="-26.5" y="-13.5" width="53" height="27" rx="4.5" fill="none" stroke={ink} strokeOpacity="0.14" strokeWidth="0.5" />
+        <text
+          x="-22"
+          y="2.6"
+          fontSize="7.6"
+          fontWeight="700"
+          letterSpacing="-0.2"
+          fill={ink}
+          fillOpacity={light ? 0.75 : 0.85}
+          fontFamily="var(--font-display)"
+        >
+          Snoresis
+        </text>
+        {/* durum ışıkları, aç / kapa anahtarı ve ses delikleri */}
+        <circle cx="-19.5" cy="-8.6" r="2.6" fill="#2ee6a6" opacity="0.25" />
+        <circle cx="-19.5" cy="-8.6" r="1.2" fill="#2ee6a6" />
+        <circle cx="-14.8" cy="-8.6" r="1.2" fill={ink} fillOpacity="0.22" />
+        <rect x="14" y="-11" width="9" height="4.6" rx="2.3" fill="#0d1320" fillOpacity="0.8" />
+        <rect x="18.4" y="-10.3" width="3.9" height="3.2" rx="1.6" fill="#dfe5f0" />
+        {[0, 1, 2].map((i) => (
+          <circle key={i} cx={16 + i * 2.8} cy="8.4" r="0.75" fill={light ? '#0d1320' : '#000'} fillOpacity="0.6" />
+        ))}
       </g>
 
-      {/* parmak modülüne giden kablo */}
-      <path
-        d="M118 132 C150 158 168 150 176 128 C182 112 186 104 196 102"
-        fill="none"
-        stroke="#232836"
-        strokeWidth="3.2"
-        strokeLinecap="round"
-      />
-      <path
-        d="M118 132 C150 158 168 150 176 128 C182 112 186 104 196 102"
-        fill="none"
-        stroke="#fff"
-        strokeOpacity="0.12"
-        strokeWidth="1"
-        strokeLinecap="round"
-      />
+      {/* kablo */}
+      <ellipse cx={gland[0]} cy={gland[1]} rx="4" ry="5" fill="#10141f" />
+      <path d={cable} fill="none" stroke={cableTone} strokeWidth="4.4" strokeLinecap="round" />
+      <path d={cable} fill="none" stroke="#fff" strokeOpacity="0.28" strokeWidth="1" strokeLinecap="round" transform="translate(-0.7 -0.9)" />
 
-      {/* bilek ünitesi: modül */}
-      <g>
-        <rect x="54" y="120" width="70" height="40" rx="15" fill={shade(color, -0.6)} />
-        <rect x="54" y="116" width="70" height="40" rx="15" fill="#1b2232" stroke={edge} />
-        <rect x="62" y="123" width="54" height="26" rx="9" fill="#0d1320" />
-        <path d="M68 136 h8 l4 -7 l5 13 l4 -6 h19" fill="none" stroke="#4dd6ff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M64 119 Q89 114 114 119" fill="none" stroke="#fff" strokeOpacity="0.22" strokeWidth="1.5" strokeLinecap="round" />
+      {/* parmak modülü: yuva, optik sensör ve parmak bandı */}
+      <Facets list={finger.facets} color={color} />
+      <path d={finger.top} fill={`url(#t${uid})`} />
+      <path d={fingerNotch} fill="#0a0f1b" />
+      <g transform={planeMatrix(FINGER_H, 0, 0, FINGER_AT)}>
+        <rect x="-15" y="-8" width="32" height="16" rx="1.5" fill="#0a0f1b" />
+        <rect x="-15" y="-8" width="32" height="4.5" fill="#fff" fillOpacity="0.07" />
+        <circle cx="9.5" cy="0" r="9" fill={`url(#l${uid})`} />
+        <circle cx="9.5" cy="0" r="1.6" fill="#ffd9df" />
       </g>
-
-      {/* parmak modülü: alt çene, üst kabuk, parmak yuvası */}
-      <g>
-        <rect x="190" y="100" width="58" height="30" rx="14" fill={shade(color, -0.55)} />
-        <rect x="188" y="76" width="62" height="40" rx="19" fill={`url(#b${uid})`} stroke={edge} />
-        <path d="M192 100 H246" stroke={shade(color, -0.5)} strokeWidth="1.6" />
-        <ellipse cx="246" cy="103" rx="6" ry="11" fill="#0d1320" />
-        <ellipse cx="236" cy="104" rx="12" ry="8" fill={`url(#l${uid})`} opacity="0.7" />
-        <path d="M198 84 Q218 78 238 84" fill="none" stroke="#fff" strokeOpacity="0.45" strokeWidth="2.4" strokeLinecap="round" />
-        <circle cx="203" cy="92" r="2.4" fill="#2ee6a6" />
-        <circle cx="203" cy="92" r="5.5" fill="#2ee6a6" opacity="0.18" />
-      </g>
+      <Facets list={fingerStrap.inside} color={color} />
+      <Facets list={fingerStrap.outside} color={color} bias={-0.04} />
+      <Facets list={fingerStrap.edge} color={color} />
     </svg>
   );
 };
