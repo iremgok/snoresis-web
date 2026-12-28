@@ -1,24 +1,26 @@
 import { useId } from 'react';
 
+// "Nabız S" logosu: mobil uygulamadakiyle aynı yollar (snoresis_app/tools/gen_brand_icons.py, 512 birimlik tuval).
+// Değişirse public/favicon.svg ve index.html'deki açılış logosu da güncellenmelidir.
+const PULSE_S =
+  'M344 166C326 138 294 124 256 124C204 124 168 150 168 190C168 236 184 256 204 256L224 256L242 206L270 306L288 256L308 256C328 256 344 276 344 322C344 362 308 388 256 388C218 388 186 374 168 346';
+const STAR = 'M384 92Q388 116 412 120Q388 124 384 148Q380 124 356 120Q380 116 384 92Z';
+
 export const Emblem = ({ size = 36, className = '' }: { size?: number; className?: string }) => {
   const id = useId();
   return (
-    <svg width={size} height={size} viewBox="0 0 48 48" className={className} aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 512 512" className={className} aria-hidden="true">
       <defs>
         <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#7B3FF2" />
-          <stop offset="1" stopColor="#4f46e5" />
+          <stop offset="0" stopColor="#27357F" />
+          <stop offset="1" stopColor="#3D2F88" />
         </linearGradient>
       </defs>
-      <circle cx="24" cy="24" r="24" fill={`url(#${id})`} />
-      <circle cx="24" cy="24" r="23" fill="none" stroke="#fff" strokeOpacity="0.18" />
-      <path
-        d="M31 16.5c-1.8-2.6-4.6-3.9-7.6-3.7-3.7.3-6 2.8-5.6 5.6.5 3.1 3.8 4.1 6.7 4.9 3.4.9 7 2 7.3 5.6.3 3.3-2.5 5.9-6.5 6.2-3.4.2-6.4-1.2-8.1-3.8"
-        fill="none"
-        stroke="#fff"
-        strokeWidth="3.6"
-        strokeLinecap="round"
-      />
+      <circle cx="256" cy="256" r="256" fill={`url(#${id})`} />
+      {/* ince kenar: logo koyu zeminde de ayrışsın */}
+      <circle cx="256" cy="256" r="250" fill="none" stroke="#fff" strokeOpacity="0.22" strokeWidth="12" />
+      <path d={PULSE_S} fill="none" stroke="#fff" strokeWidth="36" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={STAR} fill="#C9BFFF" />
     </svg>
   );
 };
